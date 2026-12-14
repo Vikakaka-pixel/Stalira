@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Помощь — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="main.html" class="logo">
+        <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+        <span class="logo__text">Сталира</span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="catalog.html" class="nav__link">Каталог</a>
+        <a href="about.html" class="nav__link">О предприятии</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="help.html" class="nav__link">Помощь</a>
+      </nav>
+
+      <!-- Вариант 2: шапка с поиском и входом -->
+      <div class="header__actions">
+        <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+          <img src="img/search.svg" alt="" class="header__action-icon">
+        </a>
+        <a href="auth.html" class="header__action header__action--user">
+          <span>Вход</span>
+        </a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="help-page">
+
+    <!-- Блок 1: Часто задаваемые вопросы -->
+    <section class="help-section" id="faq">
+      <div class="container">
+        <h2 class="section-title help-section__title">Часто задаваемые вопросы</h2>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как найти необходимое изделие?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Перейдите в каталог продукции. Используйте поиск и фильтры, чтобы найти изделие по названию, категории или техническим характеристикам.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как оформить заказ?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Выберите нужную позицию в каталоге или отправьте индивидуальный чертёж с параметрами через форму заявки.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно ли заказать изделие по своему чертежу?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да, мы принимаем чертежи в форматах PDF, DWG, DXF, STEP, а также эскизы с указанием ключевых размеров и требований к материалу.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как узнать стоимость изготовления?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Отправьте техническое задание или чертёж через форму обратной связи — инженеры оценят технологичность и подготовят точный расчёт.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как узнать статус заказа?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Актуальный статус изготовления и история всех обращений отображаются в вашем личном кабинете после авторизации.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2: Оформление заказа -->
+    <section class="help-section" id="ordering">
+      <div class="container">
+        <h2 class="section-title help-section__title">Оформление заказа</h2>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Какие документы необходимы для оформления заказа?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Для запуска работы потребуются реквизиты организации, техническое задание или чертёж изделия и согласованная спецификация.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно ли заказать изготовление партии изделий?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да, мы изготавливаем как штучные образцы, так и серийные партии металлоизделий для промышленных задач.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Какие данные необходимо указать при отправке заявки?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Укажите наименование или артикул изделия, требуемый материал, количество, желаемые сроки и удобный способ связи с вами.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно ли изменить параметры заказа после его оформления?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Корректировки возможны до передачи заказа в производство — свяжитесь с менеджером, чтобы пересчитать сроки и стоимость.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как согласовываются сроки изготовления?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Сроки зависят от загруженности производственных площадок, наличия заготовок и объёма работ; точные даты фиксируются в договоре или счёте.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно ли получить консультацию перед оформлением заказа?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да, вы можете задать вопрос специалистам через форму ниже или по контактам, указанным в шапке и подвале сайта.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3: Сопровождение заказа -->
+    <section class="help-section" id="tracking">
+      <div class="container">
+        <h2 class="section-title help-section__title">Сопровождение заказа</h2>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно ли узнать текущий этап производства?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Да, мы информируем заказчика о ключевых этапах обработки, контроле качества и готовности партии к отгрузке.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как получить документы по выполненному заказу?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Закрывающие документы и паспорта качества передаются вместе с продукцией при отгрузке и при необходимости дублируются в электронном виде.</p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как происходит передача готовой продукции?</span>
+              <span class="faq__arrow" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>Готовые изделия можно забрать самовывозом с производственной площадки или оформить доставку согласованным способом.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 4: Остались вопросы? -->
+    <section class="help-contact" id="ask">
+      <div class="container">
+        <h2 class="section-title help-section__title">Остались вопросы?</h2>
+
+        <form class="contact-form" id="help-question-form" action="#" method="post" novalidate>
+          <div class="contact-form__row">
+            <div class="form-group" id="fg-help-name">
+              <label for="help-name" class="form-label">Ваше имя <span class="req-mark">*</span></label>
+              <input
+                type="text"
+                id="help-name"
+                name="name"
+                class="form-input"
+                placeholder="Как к вам обращаться?"
+                required
+              >
+              <span class="field-error" id="err-help-name" hidden></span>
+            </div>
+
+            <div class="form-group" id="fg-help-contact">
+              <label for="help-contact" class="form-label">Телефон или e-mail <span class="req-mark">*</span></label>
+              <input
+                type="text"
+                id="help-contact"
+                name="contact"
+                class="form-input"
+                placeholder="Как с вами связаться?"
+                required
+              >
+              <span class="field-error" id="err-help-contact" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group" id="fg-help-question">
+            <label for="help-question" class="form-label">Введите ваш вопрос <span class="req-mark">*</span></label>
+            <textarea
+              id="help-question"
+              name="question"
+              class="form-textarea"
+              rows="5"
+              placeholder="Какой у вас вопрос?"
+              required
+            ></textarea>
+            <span class="field-error" id="err-help-question" hidden></span>
+          </div>
+
+          <div class="contact-form__actions">
+            <button type="submit" class="btn btn--primary">Отправить</button>
+          </div>
+
+          <div class="form-status" id="help-question-status" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+ <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+          <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+              Политика конфиденциальности
+            </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script>
+    (function () {
+// 0. Бургер-меню в шапке (работает на всех страницах, где есть #burger-btn и #main-nav)
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+      const form = document.getElementById('help-question-form');
+      if (!form) return;
+
+      const nameInput = document.getElementById('help-name');
+      const contactInput = document.getElementById('help-contact');
+      const questionInput = document.getElementById('help-question');
+
+      const groupName = document.getElementById('fg-help-name');
+      const groupContact = document.getElementById('fg-help-contact');
+      const groupQuestion = document.getElementById('fg-help-question');
+
+      const errName = document.getElementById('err-help-name');
+      const errContact = document.getElementById('err-help-contact');
+      const errQuestion = document.getElementById('err-help-question');
+      const statusEl = document.getElementById('help-question-status');
+
+      function setError(groupEl, inputEl, errEl, msg) {
+        if (!groupEl || !inputEl || !errEl) return;
+        if (msg) {
+          groupEl.classList.add('is-error');
+          inputEl.classList.add('is-error');
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        } else {
+          groupEl.classList.remove('is-error');
+          inputEl.classList.remove('is-error');
+          errEl.textContent = '';
+          errEl.hidden = true;
+        }
+      }
+
+      function isValidName(val) {
+        const cleaned = val.trim();
+        return cleaned.length >= 2 && /^[A-Za-zА-Яа-яЁё\s-]+$/.test(cleaned);
+      }
+
+      function isValidContact(val) {
+        const trimmed = val.trim();
+        if (!trimmed) return false;
+        if (trimmed.includes('@')) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+        }
+        const digits = trimmed.replace(/\D/g, '');
+        return /^[+\d\s()-]{7,20}$/.test(trimmed) && digits.length >= 7 && digits.length <= 15;
+      }
+
+      function isValidQuestion(val) {
+        const trimmed = val.trim();
+        return trimmed.length >= 10 && /[A-Za-zА-Яа-яЁё]/.test(trimmed);
+      }
+
+      nameInput.addEventListener('input', () => setError(groupName, nameInput, errName, ''));
+      contactInput.addEventListener('input', () => setError(groupContact, contactInput, errContact, ''));
+      questionInput.addEventListener('input', () => setError(groupQuestion, questionInput, errQuestion, ''));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (statusEl) {
+          statusEl.hidden = true;
+          statusEl.textContent = '';
+        }
+
+        let firstInvalid = null;
+        let ok = true;
+
+        const nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          setError(groupName, nameInput, errName, 'Укажите ваше имя.');
+          if (!firstInvalid) firstInvalid = nameInput;
+          ok = false;
+        } else if (!isValidName(nameVal)) {
+          setError(groupName, nameInput, errName, 'Введите корректное имя (не менее 2 букв, без цифр).');
+          if (!firstInvalid) firstInvalid = nameInput;
+          ok = false;
+        } else {
+          setError(groupName, nameInput, errName, '');
+        }
+
+        const contactVal = contactInput.value.trim();
+        if (!contactVal) {
+          setError(groupContact, contactInput, errContact, 'Укажите телефон или электронную почту.');
+          if (!firstInvalid) firstInvalid = contactInput;
+          ok = false;
+        } else if (!isValidContact(contactVal)) {
+          setError(groupContact, contactInput, errContact, 'Введите корректный телефон или адрес электронной почты.');
+          if (!firstInvalid) firstInvalid = contactInput;
+          ok = false;
+        } else {
+          setError(groupContact, contactInput, errContact, '');
+        }
+
+        const qVal = questionInput.value.trim();
+        if (!qVal) {
+          setError(groupQuestion, questionInput, errQuestion, 'Напишите ваш вопрос.');
+          if (!firstInvalid) firstInvalid = questionInput;
+          ok = false;
+        } else if (!isValidQuestion(qVal)) {
+          setError(groupQuestion, questionInput, errQuestion, 'Опишите вопрос подробнее (не менее 10 символов).');
+          if (!firstInvalid) firstInvalid = questionInput;
+          ok = false;
+        } else {
+          setError(groupQuestion, questionInput, errQuestion, '');
+        }
+
+        if (!ok) {
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        if (statusEl) {
+          statusEl.className = 'form-status is-success';
+          statusEl.textContent = 'Вопрос отправлен. Мы свяжемся с вами в ближайшее время.';
+          statusEl.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

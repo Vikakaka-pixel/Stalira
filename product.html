@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Карточка изделия — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="main.html" class="logo">
+        <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+        <span class="logo__text">Сталира</span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="catalog.html" class="nav__link">Каталог</a>
+        <a href="about.html" class="nav__link">О предприятии</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="help.html" class="nav__link">Помощь</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+          <img src="img/search.svg" alt="" class="header__action-icon">
+        </a>
+
+        <a href="account.html" class="header__action header__action--profile" aria-label="Профиль">
+          <svg class="header__action-icon" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+          </svg>
+        </a>
+
+        <a href="cart.html" class="header__action header__action--cart" aria-label="Корзина">
+          <svg class="header__action-icon" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4.52734 4.52707L6.9543 4.46524C7.47863 4.45202 7.99055 4.62586 8.39841 4.95562C8.80627 5.28539 9.08344 5.74956 9.1803 6.26503L15.1207 37.948C15.2155 38.4544 15.4844 38.9118 15.8808 39.2408C16.2773 39.5699 16.7763 39.75 17.2915 39.75H39.7503M39.7503 39.75C37.311 39.75 35.3336 41.7274 35.3336 44.1667C35.3336 46.6059 37.311 48.5833 39.7503 48.5833C42.1895 48.5833 44.1669 46.6059 44.1669 44.1667C44.1669 41.7274 42.1895 39.75 39.7503 39.75ZM10.0769 11.0417H46.3708C46.6995 11.041 47.0241 11.1137 47.321 11.2544C47.618 11.3951 47.8798 11.6003 48.0873 11.8551C48.2949 12.1098 48.443 12.4077 48.5208 12.7269C48.5987 13.0462 48.6043 13.3788 48.5372 13.7005L46.2715 27.4496C46.0522 28.4466 45.4943 29.3368 44.6927 29.9689C43.8911 30.601 42.8953 30.9359 41.8747 30.9167H13.8023M22.0836 44.1667C22.0836 46.6059 20.1062 48.5833 17.6669 48.5833C15.2277 48.5833 13.2503 46.6059 13.2503 44.1667C13.2503 41.7274 15.2277 39.75 17.6669 39.75C20.1062 39.75 22.0836 41.7274 22.0836 44.1667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+          </svg>
+        </a>
+
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="product-page">
+    <div class="container">
+
+      <!-- Хлебные крошки -->
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="main.html" class="breadcrumbs__link">Главная</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        <a href="catalog.html" class="breadcrumbs__link">Каталог</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        <span class="breadcrumbs__current" aria-current="page">Карточка изделия</span>
+      </nav>
+
+      <div class="product-detail">
+        <!-- Левая колонка: фото изделия -->
+        <div class="product-detail__media">
+          <img src="img/gear transmission.png" alt="" class="product-detail__img">
+        </div>
+
+        <!-- Правая колонка: характеристики, выбор конфигурации и шкала цен -->
+        <div class="product-detail__info">
+          <span class="product-detail__sku">Артикул: —</span>
+          <h1 class="product-detail__title">Загрузка...</h1>
+          <p class="product-detail__desc"></p>
+
+          <button type="button" class="specs-toggle" id="specs-toggle" aria-expanded="true" aria-controls="specs-list">
+            <span>Технические характеристики</span>
+            <span class="specs-toggle__arrow" aria-hidden="true"></span>
+          </button>
+          <dl class="specs-list" id="specs-list"></dl>
+
+          <form class="product-order-box" id="add-to-cart-form">
+            <div class="product-order-box__grid">
+              <div class="form-group">
+                <label for="product-size" class="product-box-label">Типоразмер</label>
+                <select id="product-size" name="size" class="product-box-control"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="steel-grade" class="product-box-label">Марка стали</label>
+                <select id="steel-grade" name="grade" class="product-box-control"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="product-qty" class="product-box-label">Количество, шт.</label>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-stepper__btn" id="qty-minus" aria-label="Уменьшить количество">−</button>
+                  <input type="number" id="product-qty" name="qty" class="qty-stepper__input" min="1" value="10">
+                  <button type="button" class="qty-stepper__btn" id="qty-plus" aria-label="Увеличить количество">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ознакомительная шкала цен за 1 шт. -->
+            <div class="price-guide">
+              <div class="price-guide__title">Ориентировочная цена за 1 шт. в зависимости от объёма партии:</div>
+              <div class="price-guide__list" id="price-guide-list">
+                <div class="price-guide__item" data-min="1" data-max="9" data-vol-mult="1">
+                  <span class="price-guide__range">1 – 9 шт.</span>
+                  <span class="price-guide__price">0 ₽</span>
+                </div>
+                <div class="price-guide__item" data-min="10" data-max="49" data-vol-mult="0.92">
+                  <span class="price-guide__range">10 – 49 шт.</span>
+                  <span class="price-guide__price">0 ₽</span>
+                </div>
+                <div class="price-guide__item" data-min="50" data-max="199" data-vol-mult="0.84">
+                  <span class="price-guide__range">50 – 199 шт.</span>
+                  <span class="price-guide__price">0 ₽</span>
+                </div>
+                <div class="price-guide__item" data-min="200" data-max="999999" data-vol-mult="0.76">
+                  <span class="price-guide__range">от 200 шт.</span>
+                  <span class="price-guide__price">0 ₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-order-box__footer">
+              <div class="product-order-box__summary">
+                <span class="product-order-box__summary-label">Итого за позицию в корзине:</span>
+                <strong class="product-order-box__summary-val" id="preview-row-total">0 ₽</strong>
+              </div>
+              <button type="submit" class="btn btn--primary product-order-box__submit">Добавить в корзину</button>
+            </div>
+          </form>
+
+          <!-- Переход на форму модификации детали -->
+          <div class="custom-variant-banner">
+            <div class="custom-variant-banner__text">
+              <strong>Не подошёл размер или требуются изменения <br> в конструкции?</strong>
+              <p>Заполните заявку на модификацию — мы адаптируем чертёж этой детали или изготовим изделие по вашим параметрам.</p>
+            </div>
+            <a href="custom-order.html" class="btn btn--outline" id="modification-link">
+              Изготовить по параметрам
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script>
+    (function () {
+      // 0. Бургер-меню в шапке
+      const burgerBtn = document.getElementById('burger-btn');
+      const mainNav = document.getElementById('main-nav');
+      if (burgerBtn && mainNav) {
+        burgerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = mainNav.classList.toggle('is-open');
+          burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mainNav.addEventListener('click', (e) => {
+          if (e.target.closest('.nav__link')) {
+            mainNav.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.header')) {
+            mainNav.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Сворачиваемые «Технические характеристики» на мобильных экранах (<= 768px)
+      const specsToggle = document.getElementById('specs-toggle');
+      const specsListEl = document.getElementById('specs-list');
+      if (specsToggle && specsListEl) {
+        const isMobile = window.innerWidth <= 768;
+        specsToggle.setAttribute('aria-expanded', String(!isMobile));
+        specsListEl.hidden = isMobile;
+
+        specsToggle.addEventListener('click', () => {
+          const expanded = specsToggle.getAttribute('aria-expanded') === 'true';
+          specsToggle.setAttribute('aria-expanded', String(!expanded));
+          specsListEl.hidden = expanded;
+        });
+      }
+
+      if (typeof PRODUCTS_DATA === 'undefined' || !Array.isArray(PRODUCTS_DATA) || PRODUCTS_DATA.length === 0) {
+        return;
+      }
+
+      const GRADE_META = {
+        st3: { label: 'Ст3сп / Ст3пс', mult: 1.0 },
+        '45': { label: 'Сталь 45', mult: 1.12 },
+        '40x': { label: '40Х', mult: 1.25 },
+        '09g2s': { label: '09Г2С', mult: 1.18 },
+        '12x18n10t': { label: '12Х18Н10Т', mult: 1.65 }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      let storedConfig = null;
+      try {
+        storedConfig = JSON.parse(localStorage.getItem('stalira_active_product_config') || 'null');
+      } catch (e) {
+        storedConfig = null;
+      }
+
+      const fromCart = params.get('fromCart') === '1';
+      const cartIndex =
+        fromCart && storedConfig && typeof storedConfig.cartIndex === 'number'
+          ? storedConfig.cartIndex
+          : null;
+
+      const requestedSku = params.get('sku') || (fromCart && storedConfig ? storedConfig.sku : '') || '';
+      const product =
+        PRODUCTS_DATA.find((item) => item.sku === requestedSku) ||
+        PRODUCTS_DATA.find((item) => item.sku === '065-АРМ') ||
+        PRODUCTS_DATA[0];
+
+      document.title = product.name + ' — Сталира';
+
+      // Хлебные крошки: Главная / Каталог / Категория / Тип изделия / Название
+      const breadcrumbsEl = document.querySelector('.breadcrumbs');
+      if (breadcrumbsEl) {
+        breadcrumbsEl.innerHTML = `
+          <a href="main.html" class="breadcrumbs__link">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="catalog.html" class="breadcrumbs__link">Каталог</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="catalog.html?category=${encodeURIComponent(product.categorySlug)}" class="breadcrumbs__link">${product.categoryLabel}</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="catalog.html?category=${encodeURIComponent(product.categorySlug)}&type=${encodeURIComponent(product.typeSlug)}" class="breadcrumbs__link">${product.typeLabel}</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span class="breadcrumbs__current" aria-current="page">${product.name}</span>
+        `;
+      }
+
+      // Основные поля товара
+      const imgEl = document.querySelector('.product-detail__img');
+      if (imgEl) {
+        imgEl.src = encodeURI(product.img);
+        imgEl.alt = product.name;
+      }
+
+      const skuEl = document.querySelector('.product-detail__sku');
+      const titleEl = document.querySelector('.product-detail__title');
+      const descEl = document.querySelector('.product-detail__desc');
+      if (skuEl) skuEl.textContent = 'Артикул: ' + product.sku;
+      if (titleEl) titleEl.textContent = product.name;
+      if (descEl) descEl.textContent = product.description;
+
+      // Характеристики
+      if (specsListEl) {
+        specsListEl.innerHTML = (product.specs || [])
+          .map(
+            (spec) => `
+            <div class="specs-list__row">
+              <dt>${spec.label}</dt>
+              <dd>${spec.value}</dd>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Входящие настройки из корзины (если открыто из корзины)
+      const incomingSize = params.get('size') || (fromCart && storedConfig ? storedConfig.sizeValue : '') || '';
+      const incomingGrade = params.get('grade') || (fromCart && storedConfig ? storedConfig.grade : '') || '';
+      const incomingQtyRaw = params.get('qty') || (fromCart && storedConfig ? storedConfig.qty : '') || '';
+
+      // Типоразмеры
+      const sizeSelect = document.getElementById('product-size');
+      const sizeGroupEl = sizeSelect ? sizeSelect.closest('.form-group') : null;
+      const sizeLabelEl = document.querySelector('label[for="product-size"]');
+
+      if (sizeSelect && sizeGroupEl) {
+        if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+          sizeGroupEl.style.display = '';
+          if (sizeLabelEl && product.sizeLabel) sizeLabelEl.textContent = product.sizeLabel;
+
+          let selectedIdx = product.sizes.length > 1 ? 1 : 0;
+          if (incomingSize) {
+            const matchedIdx = product.sizes.findIndex((s) => s.value === incomingSize);
+            if (matchedIdx !== -1) selectedIdx = matchedIdx;
+          }
+
+          sizeSelect.innerHTML = product.sizes
+            .map(
+              (s, idx) =>
+                `<option value="${s.value}" data-size-mult="${s.mult}" ${idx === selectedIdx ? 'selected' : ''}>${s.label}</option>`
+            )
+            .join('');
+        } else {
+          sizeGroupEl.style.display = 'none';
+          sizeSelect.innerHTML = '<option value="standard" data-size-mult="1" selected>Базовый</option>';
+        }
+      }
+
+      // Марки стали
+      const gradeSelect = document.getElementById('steel-grade');
+      const availableGrades = Array.isArray(product.grades) && product.grades.length > 0
+        ? product.grades
+        : Object.keys(GRADE_META);
+
+      const filteredGrades = availableGrades.filter((key) => GRADE_META[key]);
+      let defaultGrade = filteredGrades.includes('40x') ? '40x' : filteredGrades[0];
+      if (incomingGrade && filteredGrades.includes(incomingGrade)) {
+        defaultGrade = incomingGrade;
+      }
+
+      if (gradeSelect) {
+        gradeSelect.innerHTML = filteredGrades
+          .map((key) => {
+            const meta = GRADE_META[key];
+            const isSelected = key === defaultGrade;
+            return `<option value="${key}" data-grade-mult="${meta.mult}" ${isSelected ? 'selected' : ''}>${meta.label}</option>`;
+          })
+          .join('');
+      }
+
+      // Расчёт стоимости, количество и UI-индикаторы корзины
+      const form = document.getElementById('add-to-cart-form');
+      const submitBtn = form ? form.querySelector('.product-order-box__submit') : null;
+      const defaultSubmitText = submitBtn ? submitBtn.textContent.trim() : 'Добавить в корзину';
+      const qtyInput = document.getElementById('product-qty');
+      const minusBtn = document.getElementById('qty-minus');
+      const plusBtn = document.getElementById('qty-plus');
+      const guideItems = document.querySelectorAll('.price-guide__item');
+      const previewTotalEl = document.getElementById('preview-row-total');
+      const modLink = document.getElementById('modification-link');
+
+      if (qtyInput && incomingQtyRaw) {
+        const parsedQty = parseInt(incomingQtyRaw, 10);
+        if (!Number.isNaN(parsedQty) && parsedQty >= 1) {
+          qtyInput.value = String(parsedQty);
+        }
+      }
+
+      function syncCustomOrderLink() {
+        if (!modLink) return;
+        const sizeOption = sizeSelect ? sizeSelect.selectedOptions[0] : null;
+        const gradeOption = gradeSelect ? gradeSelect.selectedOptions[0] : null;
+        const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
+
+        const query = new URLSearchParams();
+        query.set('sku', product.sku);
+        query.set('name', product.name);
+        if (Array.isArray(product.sizes) && product.sizes.length > 0 && sizeOption) {
+          query.set('size', sizeOption.textContent.trim());
+        }
+        if (gradeOption) {
+          query.set('grade', gradeOption.textContent.trim());
+        }
+        query.set('qty', String(qty));
+
+        modLink.href = 'custom-order.html?' + query.toString();
+      }
+
+      if (modLink) {
+        modLink.addEventListener('click', () => {
+          syncCustomOrderLink();
+          const sizeOption = sizeSelect ? sizeSelect.selectedOptions[0] : null;
+          const gradeOption = gradeSelect ? gradeSelect.selectedOptions[0] : null;
+          const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
+
+          try {
+            localStorage.setItem(
+              'stalira_custom_order_prefill',
+              JSON.stringify({
+                sku: product.sku,
+                name: product.name,
+                size: Array.isArray(product.sizes) && product.sizes.length > 0 && sizeOption ? sizeOption.textContent.trim() : '',
+                grade: gradeOption ? gradeOption.textContent.trim() : '',
+                qty
+              })
+            );
+          } catch (e) {}
+        });
+      }
+
+      const cartHeaderLink = document.querySelector('.header__action--cart');
+      let cartBadgeEl = null;
+      if (cartHeaderLink) {
+        cartBadgeEl = cartHeaderLink.querySelector('.cart-header-badge');
+        if (!cartBadgeEl) {
+          cartBadgeEl = document.createElement('span');
+          cartBadgeEl.className = 'cart-header-badge';
+          cartHeaderLink.appendChild(cartBadgeEl);
+        }
+      }
+
+      function readCartArray() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem('stalira_cart') || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function updateCartHeaderBadge(pulse = false) {
+        if (!cartBadgeEl) return;
+        const list = readCartArray();
+        const totalPositions = list.length;
+        if (totalPositions > 0) {
+          cartBadgeEl.textContent = String(totalPositions);
+          cartBadgeEl.hidden = false;
+        } else {
+          cartBadgeEl.textContent = '';
+          cartBadgeEl.hidden = true;
+        }
+
+        if (pulse && cartHeaderLink) {
+          cartHeaderLink.classList.remove('is-cart-pulsing');
+          void cartHeaderLink.offsetWidth;
+          cartHeaderLink.classList.add('is-cart-pulsing');
+        }
+      }
+
+      let buttonResetTimer = null;
+
+      function showAddedFeedback(itemSummary) {
+        if (submitBtn) {
+          submitBtn.classList.add('is-added');
+          submitBtn.textContent = fromCart && cartIndex !== null ? 'Обновлено в корзине' : 'В корзине';
+          if (buttonResetTimer) clearTimeout(buttonResetTimer);
+          buttonResetTimer = setTimeout(() => {
+            submitBtn.classList.remove('is-added');
+            submitBtn.textContent = defaultSubmitText;
+          }, 2200);
+        }
+
+        if (form) {
+          let statusBanner = document.getElementById('cart-added-banner');
+          if (!statusBanner) {
+            statusBanner = document.createElement('div');
+            statusBanner.id = 'cart-added-banner';
+            statusBanner.className = 'cart-added-banner';
+            statusBanner.setAttribute('role', 'status');
+            form.insertAdjacentElement('afterend', statusBanner);
+          }
+
+          statusBanner.innerHTML = `
+            <span class="cart-added-banner__text">
+              <strong>${itemSummary.name}</strong> (${itemSummary.qty} шт., ${itemSummary.gradeLabel}) добавлена в корзину.
+            </span>
+            <a href="cart.html" class="cart-added-banner__link">Перейти в корзину →</a>
+          `;
+          statusBanner.hidden = false;
+        }
+
+        updateCartHeaderBadge(true);
+      }
+
+      function formatRub(val) {
+        return Math.round(val).toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function getCurrentCalculation() {
+        const sizeOption = sizeSelect ? sizeSelect.selectedOptions[0] : null;
+        const gradeOption = gradeSelect ? gradeSelect.selectedOptions[0] : null;
+        const sizeMult = sizeOption ? Number(sizeOption.dataset.sizeMult) || 1 : 1;
+        const gradeMult = gradeOption ? Number(gradeOption.dataset.gradeMult) || 1 : 1;
+        const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
+
+        const configuredBase = Number(product.basePrice) * sizeMult * gradeMult;
+        let activeVolMult = 1;
+
+        guideItems.forEach((item) => {
+          const min = Number(item.dataset.min);
+          const max = Number(item.dataset.max);
+          const volMult = Number(item.dataset.volMult);
+          const tierUnitPrice = configuredBase * volMult;
+
+          const priceCell = item.querySelector('.price-guide__price');
+          if (priceCell) priceCell.textContent = formatRub(tierUnitPrice);
+
+          if (qty >= min && qty <= max) {
+            item.classList.add('is-current');
+            activeVolMult = volMult;
+          } else {
+            item.classList.remove('is-current');
+          }
+        });
+
+        const unitPrice = configuredBase * activeVolMult;
+        const rowTotal = unitPrice * qty;
+
+        return {
+          sku: product.sku,
+          name: product.name,
+          sizeLabel:
+            Array.isArray(product.sizes) && product.sizes.length > 0 && sizeOption
+              ? sizeOption.textContent.trim()
+              : 'По чертежу / базовый',
+          gradeLabel: gradeOption ? gradeOption.textContent.trim() : '',
+          qty,
+          unitPrice,
+          rowTotal
+        };
+      }
+
+      function updateProductPricing() {
+        const calc = getCurrentCalculation();
+        if (previewTotalEl) previewTotalEl.textContent = formatRub(calc.rowTotal);
+        syncCustomOrderLink();
+      }
+
+      function saveToCart(newItem) {
+        const rawCart = readCartArray();
+
+        if (fromCart && cartIndex !== null && rawCart[cartIndex]) {
+          rawCart[cartIndex] = {
+            ...rawCart[cartIndex],
+            ...newItem,
+            qty: Math.max(1, parseInt(newItem.qty, 10) || 1)
+          };
+          localStorage.setItem('stalira_cart', JSON.stringify(rawCart));
+          return;
+        }
+
+        const normalized = [];
+        const makeKey = (it) => [
+          String(it.sku || '').trim(),
+          String(it.sizeValue ?? it.sizeLabel ?? '').trim(),
+          String(it.grade ?? it.gradeLabel ?? '').trim(),
+          Boolean(it.isCustom) ? '1' : '0'
+        ].join('||');
+
+        [...rawCart, newItem].forEach((entry) => {
+          if (!entry) return;
+          const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
+          const item = {
+            sku: entry.sku || 'ИНД-ТЗ',
+            name: entry.name || 'Изделие',
+            img: entry.img || 'img/gear transmission.png',
+            basePrice: Number(entry.basePrice) || 0,
+            sizeValue: entry.sizeValue || 'default',
+            sizeLabel: entry.sizeLabel || '',
+            grade: entry.grade || '40x',
+            gradeLabel: entry.gradeLabel || '',
+            qty,
+            isCustom: Boolean(entry.isCustom),
+            customSpec: entry.customSpec || ''
+          };
+
+          const key = makeKey(item);
+          const found = normalized.find((existing) => makeKey(existing) === key);
+          if (found) {
+            found.qty += item.qty;
+          } else {
+            normalized.push(item);
+          }
+        });
+
+        localStorage.setItem('stalira_cart', JSON.stringify(normalized));
+      }
+
+      if (minusBtn && qtyInput) {
+        minusBtn.addEventListener('click', () => {
+          const current = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          qtyInput.value = String(Math.max(1, current - 1));
+          updateProductPricing();
+        });
+      }
+
+      if (plusBtn && qtyInput) {
+        plusBtn.addEventListener('click', () => {
+          const current = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          qtyInput.value = String(current + 1);
+          updateProductPricing();
+        });
+      }
+
+      [sizeSelect, gradeSelect, qtyInput].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', updateProductPricing);
+        el.addEventListener('change', updateProductPricing);
+      });
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const calc = getCurrentCalculation();
+
+          saveToCart({
+            sku: product.sku,
+            name: product.name,
+            img: product.img,
+            basePrice: Number(product.basePrice) || 0,
+            sizeValue: sizeSelect ? sizeSelect.value : 'default',
+            sizeLabel: calc.sizeLabel || '',
+            grade: gradeSelect ? gradeSelect.value : '40x',
+            gradeLabel: calc.gradeLabel || '',
+            qty: calc.qty,
+            isCustom: false
+          });
+
+          localStorage.removeItem('stalira_active_product_config');
+          showAddedFeedback(calc);
+        });
+      }
+
+      updateProductPricing();
+      updateCartHeaderBadge(false);
+    })();
+  </script>
+</body>
+</html>

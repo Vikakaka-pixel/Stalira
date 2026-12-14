@@ -1,0 +1,1285 @@
+<!DOCTYPE html> 
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="main.html" class="logo">
+      <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+      <span class="logo__text">Сталира</span>
+    </a>
+
+    <nav class="nav" id="main-nav">
+      <a href="catalog.html" class="nav__link">Каталог</a>
+      <a href="about.html" class="nav__link">О предприятии</a>
+      <a href="contacts.html" class="nav__link">Контакты</a>
+      <a href="help.html" class="nav__link">Помощь</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+        <img src="img/search.svg" alt="" class="header__action-icon">
+      </a>
+
+      <a href="account.html" class="header__action header__action--profile" aria-label="Профиль">
+        <svg class="header__action-icon" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="cart.html" class="header__action header__action--cart" aria-label="Корзина">
+        <svg class="header__action-icon" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4.52734 4.52707L6.9543 4.46524C7.47863 4.45202 7.99055 4.62586 8.39841 4.95562C8.80627 5.28539 9.08344 5.74956 9.1803 6.26503L15.1207 37.948C15.2155 38.4544 15.4844 38.9118 15.8808 39.2408C16.2773 39.5699 16.7763 39.75 17.2915 39.75H39.7503M39.7503 39.75C37.311 39.75 35.3336 41.7274 35.3336 44.1667C35.3336 46.6059 37.311 48.5833 39.7503 48.5833C42.1895 48.5833 44.1669 46.6059 44.1669 44.1667C44.1669 41.7274 42.1895 39.75 39.7503 39.75ZM10.0769 11.0417H46.3708C46.6995 11.041 47.0241 11.1137 47.321 11.2544C47.618 11.3951 47.8798 11.6003 48.0873 11.8551C48.2949 12.1098 48.443 12.4077 48.5208 12.7269C48.5987 13.0462 48.6043 13.3788 48.5372 13.7005L46.2715 27.4496C46.0522 28.4466 45.4943 29.3368 44.6927 29.9689C43.8911 30.601 42.8953 30.9359 41.8747 30.9167H13.8023M22.0836 44.1667C22.0836 46.6059 20.1062 48.5833 17.6669 48.5833C15.2277 48.5833 13.2503 46.6059 13.2503 44.1667C13.2503 41.7274 15.2277 39.75 17.6669 39.75C20.1062 39.75 22.0836 41.7274 22.0836 44.1667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+    </div>
+  </div>
+</header>
+
+<main class="account-page">
+    <div class="container">
+      <div class="account-layout">
+
+        <!-- Левое меню кабинета -->
+        <aside class="account-sidebar" aria-label="Разделы личного кабинета">
+          <nav class="account-menu">
+            <button type="button" class="account-menu__item is-active" data-tab="profile">
+              <svg class="account-menu__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Профиль</span>
+            </button>
+            <a href="cart.html" class="account-menu__item">
+              <img src="img/shopping-cart.svg" alt="" class="account-menu__icon">
+              <span>Корзина</span>
+            </a>
+            <button type="button" class="account-menu__item" data-tab="orders">
+              <svg class="account-menu__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 17V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11h2m10 0h2m-2 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m2 0h2v-4.5a2 2 0 0 0-.55-1.38l-2.4-2.5A2 2 0 0 0 17.6 8H14v9Zm-8 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Мои заказы</span>
+            </button>
+            <button type="button" class="account-menu__item" data-tab="drawings">
+              <svg class="account-menu__icon" width="20" height="20" viewBox="0 0 51 51" fill="none" aria-hidden="true">
+                <path d="M27.6037 14.3225L31.705 21.6325M40.664 25.5C38.686 27.5146 36.3263 29.1148 33.7229 30.2072C31.1194 31.2995 28.3244 31.8622 25.5011 31.8622C22.6777 31.8622 19.8827 31.2995 17.2793 30.2072C14.6758 29.1148 12.3162 27.5146 10.3381 25.5M44.625 44.625L40.035 36.465M6.375 44.625L23.4175 14.3225M29.75 10.625C29.75 12.9722 27.8472 14.875 25.5 14.875C23.1528 14.875 21.25 12.9722 21.25 10.625C21.25 8.27779 23.1528 6.375 25.5 6.375C27.8472 6.375 29.75 8.27779 29.75 10.625Z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Мои чертежи</span>
+            </button>
+            <button type="button" class="account-menu__item" data-tab="documents">
+              <img src="img/document.svg" alt="" class="account-menu__icon">
+              <span>Документы</span>
+            </button>
+            <button type="button" class="account-menu__item" data-tab="settings">
+              <img src="img/tuning.svg" alt="" class="account-menu__icon">
+              <span>Настройки</span>
+            </button>
+          </nav>
+
+          <button type="button" class="account-logout-btn" id="account-logout-btn">
+            Выйти из аккаунта
+          </button>
+        </aside>
+
+        <!-- Основная область -->
+        <section class="account-content">
+
+          <!-- Главная кабинета / Профиль -->
+          <div class="account-panel is-active" id="panel-profile">
+            <div class="account-center-col">
+              <div class="account-profile">
+                <div class="account-profile__avatar" id="profile-avatar-box" aria-hidden="true">
+                  <svg id="default-avatar-svg" width="180" height="180" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="314" height="314" rx="6" fill="#DCE8EF"/>
+                    <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#245B78"/>
+                  </svg>
+                  <img id="custom-avatar-img" src="" alt="Фото профиля" hidden>
+                </div>
+
+                <div class="account-profile__details">
+                  <h1 class="account-profile__name" id="acc-full-name">Григорий Александрович Гружкин</h1>
+
+                  <dl class="account-profile__list">
+                    <div class="account-profile__row">
+                      <dt>Название компании:</dt>
+                      <dd id="acc-company">ООО «ЯТут»</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>Должность:</dt>
+                      <dd id="acc-position">Менеджер</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>Рабочий телефон:</dt>
+                      <dd id="acc-phone">8 800 555 35 35</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>Электронная почта:</dt>
+                      <dd id="acc-email">primerpochti@mail.com</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>ИНН:</dt>
+                      <dd id="acc-inn">1234567890</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>КПП:</dt>
+                      <dd id="acc-kpp">123456789</dd>
+                    </div>
+                    <div class="account-profile__row">
+                      <dt>ОГРН:</dt>
+                      <dd id="acc-ogrn">1234567890123</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="account-orders-block">
+                <h2 class="account-section-title">Заказы:</h2>
+                <div class="orders-board" id="orders-board-profile"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Мои заказы -->
+          <div class="account-panel" id="panel-orders" hidden>
+            <div class="account-center-col account-center-col--wide">
+              <h2 class="account-section-title">Мои заказы</h2>
+
+              <!-- Поиск по номеру заказа -->
+              <div class="orders-toolbar">
+                <div class="orders-search">
+                  <input
+                    type="search"
+                    id="orders-search-input"
+                    class="orders-search__input"
+                    placeholder="Поиск по номеру заказа (например, 659 ОНЕУ 78)"
+                    aria-label="Поиск по номеру заказа"
+                  >
+                  <button
+                    type="button"
+                    class="orders-search__clear"
+                    id="orders-search-clear"
+                    aria-label="Очистить поиск"
+                    hidden
+                  >&times;</button>
+                </div>
+
+                <!-- Кнопки фильтрации -->
+                <div class="orders-filters" role="group" aria-label="Фильтр заказов по статусу">
+                  <button type="button" class="orders-filter-btn is-active" data-filter="all">Все заказы</button>
+                  <button type="button" class="orders-filter-btn" data-filter="in_progress">В процессе</button>
+                  <button type="button" class="orders-filter-btn" data-filter="completed">Завершённые</button>
+                  <button type="button" class="orders-filter-btn" data-filter="cancelled">Отменённые</button>
+                  <button type="button" class="orders-filter-btn" data-filter="awaiting_manager">Ожидающие менеджера</button>
+                  <button type="button" class="orders-filter-btn" data-filter="custom_request">По личной заявке</button>
+                </div>
+              </div>
+
+              <!-- Список карточек заказов -->
+              <div class="orders-catalog-list" id="orders-catalog-list"></div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Мои чертежи -->
+          <div class="account-panel" id="panel-drawings" hidden>
+            <div class="account-center-col">
+              <h2 class="account-section-title">Мои чертежи</h2>
+              <div class="account-docs">
+                <div class="account-doc-item">
+                  <div>
+                    <strong>Чертёж_угловая_передача_v2.pdf</strong>
+                    <span>Заказ № 659 ОНЕУ 78 · Версия 2</span>
+                  </div>
+                  <a href="docs/Budarin.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+                <div class="account-doc-item">
+                  <div>
+                    <strong>Спецификация_вал_40Х_v1.dwg</strong>
+                    <span>Заказ № 329 ОНЕУ 31 · На проверке у технолога</span>
+                  </div>
+                  <a href="docs/Budarin.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+                <div class="account-doc-item">
+                  <div>
+                    <strong>ТЗ_и_чертёж_корпус_09Г2С.pdf</strong>
+                    <span>Заказ № 710 ОНЕУ 14 · По личной заявке</span>
+                  </div>
+                  <a href="docs/Budarin.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Документы -->
+          <div class="account-panel" id="panel-documents" hidden>
+            <div class="account-center-col">
+              <h2 class="account-section-title">Документы</h2>
+              <div class="account-docs">
+                <div class="account-doc-item">
+                  <div>
+                    <strong>Договор поставки № КП-659</strong>
+                    <span>Договор и расчёт партии · PDF</span>
+                  </div>
+                  <a href="docs/Supply-Agreement.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+                <div class="account-doc-item">
+                  <div>
+                    <strong>Счёт и спецификация № 659-СЧ</strong>
+                    <span>Заказ № 659 ОНЕУ 78 · PDF</span>
+                  </div>
+                  <a href="docs/check.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+                <div class="account-doc-item">
+                  <div>
+                    <strong>Сопроводительные документы (УПД / сертификат) № 923</strong>
+                    <span>Заказ № 923 ОНЕУ 63 · PDF</span>
+                  </div>
+                  <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Открыть</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Настройки -->
+          <div class="account-panel" id="panel-settings" hidden>
+            <div class="account-center-col">
+              <h2 class="account-section-title">Настройки профиля</h2>
+              <form class="account-settings-form" id="account-settings-form">
+
+                <div class="account-settings-photo">
+                  <div class="account-settings-photo__preview" id="settings-avatar-preview">
+                    <svg id="settings-default-svg" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect width="314" height="314" rx="6" fill="#DCE8EF"/>
+                      <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke="#245B78"/>
+                    </svg>
+                    <img id="settings-avatar-img" src="" alt="Предпросмотр фото" hidden>
+                  </div>
+                  <div class="account-settings-photo__actions">
+                    <label class="btn btn--outline account-settings-photo__btn">
+                      <input type="file" id="avatar-file-input" accept="image/*" hidden>
+                      <span>Загрузить фото</span>
+                    </label>
+                    <button type="button" class="account-reset-photo-btn" id="avatar-reset-btn">
+                      Сбросить фото
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-form__row auth-form__row--three">
+                  <div class="auth-field">
+                    <label for="set-lastname" class="auth-field__label">Фамилия</label>
+                    <input type="text" id="set-lastname" class="auth-field__input" required>
+                  </div>
+                  <div class="auth-field">
+                    <label for="set-firstname" class="auth-field__label">Имя</label>
+                    <input type="text" id="set-firstname" class="auth-field__input" required>
+                  </div>
+                  <div class="auth-field">
+                    <label for="set-middlename" class="auth-field__label">Отчество</label>
+                    <input type="text" id="set-middlename" class="auth-field__input">
+                  </div>
+                </div>
+
+                <div class="auth-form__row">
+                  <div class="auth-field">
+                    <label for="set-company" class="auth-field__label">Название компании</label>
+                    <input type="text" id="set-company" class="auth-field__input" required>
+                  </div>
+                  <div class="auth-field">
+                    <label for="set-position" class="auth-field__label">Должность</label>
+                    <input type="text" id="set-position" class="auth-field__input">
+                  </div>
+                </div>
+
+                <div class="auth-form__row auth-form__row--three">
+                  <div class="auth-field">
+                    <label for="set-email" class="auth-field__label">Электронная почта</label>
+                    <input type="email" id="set-email" class="auth-field__input" required>
+                  </div>
+                  <div class="auth-field">
+                    <label for="set-phone" class="auth-field__label">Рабочий телефон</label>
+                    <input type="tel" id="set-phone" class="auth-field__input" required>
+                  </div>
+                  <div class="auth-field">
+                    <label for="set-inn" class="auth-field__label">ИНН</label>
+                    <input type="text" id="set-inn" class="auth-field__input">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn--primary account-save-btn">Сохранить изменения</button>
+                <p class="auth-form__message" id="settings-save-msg"></p>
+              </form>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Детальная карточка заказа -->
+  <div class="order-modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
+    <div class="order-modal__backdrop" id="order-modal-backdrop"></div>
+    <div class="order-modal__dialog order-modal__dialog--detail">
+      <div class="order-modal__header">
+        <div>
+          <div class="order-detail-top">
+            <h2 class="order-modal__title" id="order-modal-title">Заказ № 659 ОНЕУ 78</h2>
+            <span class="order-badge" id="order-modal-badge">В процессе</span>
+          </div>
+          <p class="order-modal__status-text" id="order-modal-created">Оформлен: 02.09.2026</p>
+        </div>
+        <button type="button" class="order-modal__close" id="order-modal-close" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div class="order-modal__body order-detail-sections">
+        <section class="order-detail-section" aria-labelledby="order-stages-heading">
+          <h3 class="order-detail-heading" id="order-stages-heading">Этапы выполнения заказа</h3>
+          <ol class="order-stages" id="order-modal-stages"></ol>
+        </section>
+
+        <section class="order-detail-section" aria-labelledby="order-items-heading">
+          <h3 class="order-detail-heading" id="order-items-heading">Информация о заказе</h3>
+          <div class="order-detail-items" id="order-modal-items"></div>
+        </section>
+
+        <section class="order-detail-section" aria-labelledby="order-docs-heading">
+          <h3 class="order-detail-heading" id="order-docs-heading">Документы</h3>
+          <div class="order-detail-docs" id="order-modal-docs"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    // 0. Бургер-меню в шапке + перенос меню аккаунта в бургер на экранах <= 1024px
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    const accountSidebar = document.querySelector('.account-sidebar');
+    const sidebarOriginParent = accountSidebar ? accountSidebar.parentElement : null;
+    const sidebarOriginNext = accountSidebar ? accountSidebar.nextElementSibling : null;
+    const mobileAccountMq = window.matchMedia('(max-width: 1024px)');
+
+    function syncAccountMenuInNav() {
+      if (!accountSidebar || !sidebarOriginParent || !mainNav) return;
+
+      const shouldMoveIntoNav = mobileAccountMq.matches && mainNav.classList.contains('is-open');
+
+      if (shouldMoveIntoNav) {
+        if (accountSidebar.parentElement !== mainNav) {
+          mainNav.appendChild(accountSidebar);
+        }
+      } else if (accountSidebar.parentElement !== sidebarOriginParent) {
+        if (sidebarOriginNext && sidebarOriginNext.parentElement === sidebarOriginParent) {
+          sidebarOriginParent.insertBefore(accountSidebar, sidebarOriginNext);
+        } else {
+          sidebarOriginParent.appendChild(accountSidebar);
+        }
+      }
+    }
+
+    function setNavOpen(isOpen) {
+      if (!burgerBtn || !mainNav) return;
+      mainNav.classList.toggle('is-open', isOpen);
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      syncAccountMenuInNav();
+    }
+
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !mainNav.classList.contains('is-open');
+        setNavOpen(nextOpen);
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          setNavOpen(false);
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          setNavOpen(false);
+        }
+      });
+    }
+
+    if (mobileAccountMq.addEventListener) {
+      mobileAccountMq.addEventListener('change', syncAccountMenuInNav);
+    } else if (mobileAccountMq.addListener) {
+      mobileAccountMq.addListener(syncAccountMenuInNav);
+    }
+
+    const rawUser = localStorage.getItem('stalira_user');
+    if (!rawUser) {
+      window.location.replace('auth.html');
+      return;
+    }
+
+    let userData;
+    try {
+      userData = JSON.parse(rawUser);
+    } catch (e) {
+      localStorage.removeItem('stalira_user');
+      window.location.replace('auth.html');
+      return;
+    }
+
+    if (!userData || !userData.isAuthorized || !userData.email) {
+      window.location.replace('auth.html');
+      return;
+    }
+
+    const ORDER_ICONS = {
+      transit: `
+        <svg viewBox="0 0 126 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M73.5 79.5V26.5C73.5 24.1573 72.3937 21.9105 70.4246 20.2539C68.4555 18.5973 65.7848 17.6667 63 17.6667H21C18.2152 17.6667 15.5445 18.5973 13.5754 20.2539C11.6062 21.9105 10.5 24.1573 10.5 26.5V75.0834C10.5 76.2547 11.0531 77.3781 12.0377 78.2064C13.0223 79.0347 14.3576 79.5 15.75 79.5H26.25M26.25 79.5C26.25 84.3785 30.951 88.3334 36.75 88.3334C42.549 88.3334 47.25 84.3785 47.25 79.5M26.25 79.5C26.25 74.6215 30.951 70.6667 36.75 70.6667C42.549 70.6667 47.25 74.6215 47.25 79.5M78.75 79.5H47.25M78.75 79.5C78.75 84.3785 83.451 88.3334 89.25 88.3334C95.049 88.3334 99.75 84.3785 99.75 79.5M78.75 79.5C78.75 74.6215 83.451 70.6667 89.25 70.6667C95.049 70.6667 99.75 74.6215 99.75 79.5M99.75 79.5H110.25C111.642 79.5 112.978 79.0347 113.962 78.2064C114.947 77.3781 115.5 76.2547 115.5 75.0834V58.9625C115.498 57.9602 115.091 56.9883 114.345 56.2065L96.075 36.994C95.584 36.4767 94.961 36.0589 94.2522 35.7715C93.5434 35.484 92.7669 35.3343 91.98 35.3334H73.5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      `,
+      done: `
+        <svg viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M47.25 52.5L57.75 63L78.75 42M89.25 15.75C92.0348 15.75 94.7055 16.8562 96.6746 18.8254C98.6438 20.7945 99.75 23.4652 99.75 26.25V105C99.7497 105.919 99.508 106.823 99.049 107.619C98.5901 108.416 97.93 109.078 97.1347 109.539C96.3395 110.001 95.4371 110.245 94.5177 110.248C93.5984 110.251 92.6943 110.013 91.896 109.557L68.208 96.0225C66.6218 95.1165 64.8267 94.6399 63 94.6399C61.1733 94.6399 59.3782 95.1165 57.792 96.0225L34.104 109.557C33.3057 110.013 32.4016 110.251 31.4823 110.248C30.5629 110.245 29.6605 110.001 28.8653 109.539C28.07 109.078 27.4099 108.416 26.951 107.619C26.492 106.823 26.2503 105.919 26.25 105V26.25C26.25 23.4652 27.3562 20.7945 29.3254 18.8254C31.2945 16.8562 33.9652 15.75 36.75 15.75H89.25Z" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      `,
+      clarify: `
+        <svg viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M63 42V63M63 84H63.0525M115.5 63C115.5 91.995 91.995 115.5 63 115.5C34.005 115.5 10.5 91.995 10.5 63C10.5 34.005 34.005 10.5 63 10.5C91.995 10.5 115.5 34.005 115.5 63Z" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      `
+    };
+
+    const ORDER_STAGES_LIST = [
+      'Заявка получена',
+      'Расчёт стоимости',
+      'Условия согласованы',
+      'Изготовление продукции',
+      'Контроль качества',
+      'Передача продукции'
+    ];
+
+    const ORDERS = [
+      {
+        id: '659-78',
+        number: '№ 659 ОНЕУ 78',
+        status: 'В пути',
+        variant: 'transit',
+        filterCategory: 'in_progress',
+        statusLabel: 'В процессе',
+        badgeClass: 'order-badge--transit',
+        summary: 'Прибудет: 9 Сентября',
+        date: '02.09.2026',
+        createdAt: '02.09.2026',
+        itemsCountText: '95 шт. (2 позиции)',
+        sum: '84 600 ₽',
+        totalPrice: '84 600 ₽',
+        estimatedReady: '09.09.2026',
+        delivery: 'Доставка — г. Екатеринбург, ул. Промышленная, д. 18',
+        items: 'Угловая зубчатая передача (15 шт., 40Х), Левосторонние саморезы (80 шт., 12Х18Н10Т)',
+        note: 'Партия отгружена со склада и находится в пути к получателю.',
+        currentStageIndex: 4,
+        stageDates: {
+          1: '02.09.2026, 10:15',
+          2: '02.09.2026, 14:40',
+          3: '03.09.2026, 11:20',
+          4: 'В работе с 03.09.2026',
+          5: 'Планируется 07.09.2026',
+          6: 'Планируется 09.09.2026'
+        },
+        lineItems: [
+          {
+            sku: '065-АРМ',
+            title: 'Угловая зубчатая передача',
+            img: 'img/gear transmission.png',
+            size: 'm = 3 мм / Ø 85 мм (усиленный)',
+            grade: '40Х',
+            qty: 15,
+            unitPrice: '4 200 ₽',
+            lineTotal: '63 000 ₽',
+            customParams: true
+          },
+          {
+            sku: '112-КРП',
+            title: 'Левосторонние саморезы',
+            img: 'img/Left-screws.jpg',
+            size: 'М6 × 45 мм',
+            grade: '12Х18Н10Т',
+            qty: 80,
+            unitPrice: '270 ₽',
+            lineTotal: '21 600 ₽',
+            customParams: false
+          }
+        ],
+        documents: [
+          {
+            type: 'Договор',
+            name: 'Договор поставки № Д-659/2026.pdf',
+            meta: 'Подписан · PDF, 235 КБ',
+            href: 'docs/Supply-Agreement.pdf'
+          },
+          {
+            type: 'Счёт / чек',
+            name: 'Счёт на оплату и чек № 659-ОП.pdf',
+            meta: 'Оплачено · PDF, 177 КБ',
+            href: 'docs/check.pdf'
+          },
+          {
+            type: 'Чертёж',
+            name: 'Чертёж_угловая_передача_v2.pdf',
+            meta: 'Версия 2 · PDF, 1 527 КБ',
+            href: 'docs/Budarin.pdf'
+          }
+        ]
+      },
+      {
+        id: '923-63',
+        number: '№ 923 ОНЕУ 63',
+        status: 'Завершен',
+        variant: 'done',
+        filterCategory: 'completed',
+        statusLabel: 'Завершён',
+        badgeClass: 'order-badge--done',
+        summary: 'Прибыл: Заберите заказ',
+        date: '24.08.2026',
+        createdAt: '18.08.2026',
+        itemsCountText: '10 шт. (1 позиция)',
+        sum: '166 750 ₽',
+        totalPrice: '166 750 ₽',
+        estimatedReady: '24.08.2026',
+        delivery: 'Самовывоз — г. Челябинск, Свердловский тракт, д. 24',
+        items: 'Шатунно-поршневой узел с валом (10 шт., 40Х)',
+        note: 'Заказ готов к выдаче на пункте отгрузки, закрывающие документы сформированы.',
+        currentStageIndex: 7,
+        stageDates: {
+          1: '18.08.2026, 09:30',
+          2: '18.08.2026, 12:05',
+          3: '19.08.2026, 10:00',
+          4: '20.08.2026 — 22.08.2026',
+          5: '23.08.2026, ОТК пройдён',
+          6: '24.08.2026, Выдан'
+        },
+        lineItems: [
+          {
+            sku: '001-АРМ',
+            title: 'Шатунно-поршневой узел с валом',
+            img: 'img/Connecting rod.png',
+            size: 'Ø 92 мм / ход 85 мм (стандарт)',
+            grade: '40Х',
+            qty: 10,
+            unitPrice: '16 675 ₽',
+            lineTotal: '166 750 ₽',
+            customParams: false
+          }
+        ],
+        documents: [
+          {
+            type: 'Договор',
+            name: 'Договор поставки № Д-923/2026.pdf',
+            meta: 'Исполнен · PDF, 235 КБ',
+            href: 'docs/Supply-Agreement.pdf'
+          },
+          {
+            type: 'Счёт / чек',
+            name: 'УПД и платёжный документ № 923.pdf',
+            meta: 'Проведён · PDF, 177 КБ',
+            href: 'docs/check.pdf'
+          }
+        ]
+      },
+      {
+        id: '329-31',
+        number: '№ 329 ОНЕУ 31',
+        status: 'Ожидает менеджера',
+        variant: 'clarify',
+        filterCategory: 'awaiting_manager',
+        isPersonalRequest: true,
+        statusLabel: 'Ожидает менеджера',
+        badgeClass: 'order-badge--clarify',
+        summary: 'Ожидает уточнения с менеджером',
+        date: '05.09.2026',
+        createdAt: '05.09.2026',
+        itemsCountText: '23 шт. (1 позиция)',
+        sum: '513 130 ₽',
+        totalPrice: '513 130 ₽',
+        estimatedReady: 'Уточняется менеджером',
+        delivery: 'г. Нижний Новгород, ул. Заводская, д. 7',
+        items: 'Ротор (23 шт., 40Х)',
+        note: 'Заявка по индивидуальному чертежу передана менеджеру для проверки и расчёта.',
+        currentStageIndex: 2,
+        stageDates: {
+          1: '05.09.2026, 15:10',
+          2: 'Ожидает менеджера по личной заявке',
+          3: 'После согласования',
+          4: 'Не начат',
+          5: 'Не начат',
+          6: 'Не начат'
+        },
+        lineItems: [
+          {
+            sku: '015-АРМ',
+            title: 'Ротор',
+            img: 'img/rotor.png',
+            size: 'Ø 240 мм (стандарт)',
+            grade: '40Х',
+            qty: 23,
+            unitPrice: '22 310 ₽',
+            lineTotal: '513 130 ₽',
+            customParams: true
+          }
+        ],
+        documents: [
+          {
+            type: 'Чертёж',
+            name: 'ТЗ_и_индивидуальный_чертёж_09Г2С.pdf',
+            meta: 'На проверке у технолога · PDF, 1 527 КБ',
+            href: 'docs/Budarin.pdf'
+          },
+          {
+            type: 'Счёт / чек',
+            name: 'Предварительный расчёт № 329-ПР.pdf',
+            meta: 'Черновик · PDF, 177 КБ',
+            href: 'docs/check.pdf'
+          }
+        ]
+      },
+      {
+        id: '408-09',
+        number: '№ 408 ОНЕУ 09',
+        status: 'Отменён',
+        variant: 'transit',
+        filterCategory: 'cancelled',
+        statusLabel: 'Отменён',
+        badgeClass: 'order-badge--cancelled',
+        summary: 'Заказ отменён по запросу клиента',
+        date: '12.08.2026',
+        createdAt: '12.08.2026',
+        itemsCountText: '40 шт. (1 позиция)',
+        sum: '92 000 ₽',
+        totalPrice: '92 000 ₽',
+        estimatedReady: 'Отменён',
+        delivery: 'г. Челябинск, Свердловский тракт, д. 24',
+        items: 'Левосторонние саморезы (40 шт., 40Х)',
+        note: 'Заказ отменён до запуска в производство.',
+        currentStageIndex: 1,
+        stageDates: {
+          1: '12.08.2026, 09:00',
+          2: 'Отменён по запросу клиента',
+          3: '—',
+          4: '—',
+          5: '—',
+          6: '—'
+        },
+        lineItems: [
+          {
+            sku: '112-КРП',
+            title: 'Левосторонние саморезы',
+            img: 'img/Left-screws.jpg',
+            size: 'М8 × 60 мм',
+            grade: '40Х',
+            qty: 40,
+            unitPrice: '2 300 ₽',
+            lineTotal: '92 000 ₽',
+            customParams: false
+          }
+        ],
+        documents: [
+          {
+            type: 'Счёт / чек',
+            name: 'Счёт № 408-АННУЛ.pdf',
+            meta: 'Аннулирован · PDF, 177 КБ',
+            href: 'docs/check.pdf'
+          }
+        ]
+      }
+    ];
+
+    function splitFullName(fullNameStr) {
+      const parts = String(fullNameStr || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 3 && /ович|евич|овна|евна|ич|на$/i.test(parts[1])) {
+        return {
+          lastName: parts[2],
+          firstName: parts[0],
+          middleName: parts.slice(1, -1).join(' ')
+        };
+      }
+      return {
+        lastName: parts[0] || 'Гружкин',
+        firstName: parts[1] || 'Григорий',
+        middleName: parts.slice(2).join(' ') || 'Александрович'
+      };
+    }
+
+    const initialName = userData.fullName
+      ? splitFullName(userData.fullName)
+      : {
+          lastName: userData.lastName || 'Гружкин',
+          firstName: userData.firstName || 'Григорий',
+          middleName: userData.middleName || 'Александрович'
+        };
+
+    const profile = {
+      lastName: userData.lastName || initialName.lastName,
+      firstName: userData.firstName || initialName.firstName,
+      middleName: userData.middleName ?? initialName.middleName,
+      company: userData.company || 'ООО «ЯТут»',
+      position: userData.position || 'Менеджер',
+      phone: userData.phone || '8 800 555 35 35',
+      email: userData.email,
+      inn: userData.inn || '1234567890',
+      kpp: userData.kpp || '123456789',
+      ogrn: userData.ogrn || '1234567890123',
+      avatarDataUrl: userData.avatarDataUrl || ''
+    };
+
+    function getFullName() {
+      return [profile.lastName, profile.firstName, profile.middleName].filter(Boolean).join(' ');
+    }
+
+    function persistProfile() {
+      localStorage.setItem(
+        'stalira_user',
+        JSON.stringify({
+          ...userData,
+          ...profile,
+          fullName: getFullName(),
+          isAuthorized: true
+        })
+      );
+    }
+
+    const defaultSvg = document.getElementById('default-avatar-svg');
+    const customImg = document.getElementById('custom-avatar-img');
+    const settingsDefaultSvg = document.getElementById('settings-default-svg');
+    const settingsAvatarImg = document.getElementById('settings-avatar-img');
+    const avatarInput = document.getElementById('avatar-file-input');
+    const avatarResetBtn = document.getElementById('avatar-reset-btn');
+
+    function renderAvatar() {
+      const hasCustom = Boolean(profile.avatarDataUrl);
+
+      if (defaultSvg && customImg) {
+        defaultSvg.hidden = hasCustom;
+        customImg.hidden = !hasCustom;
+        customImg.src = hasCustom ? profile.avatarDataUrl : '';
+      }
+
+      if (settingsDefaultSvg && settingsAvatarImg) {
+        settingsDefaultSvg.hidden = hasCustom;
+        settingsAvatarImg.hidden = !hasCustom;
+        settingsAvatarImg.src = hasCustom ? profile.avatarDataUrl : '';
+      }
+    }
+
+    function renderProfile() {
+      const nameEl = document.getElementById('acc-full-name');
+      if (nameEl) nameEl.textContent = getFullName();
+
+      const fieldsMap = {
+        'acc-company': profile.company,
+        'acc-position': profile.position,
+        'acc-phone': profile.phone,
+        'acc-email': profile.email,
+        'acc-inn': profile.inn,
+        'acc-kpp': profile.kpp,
+        'acc-ogrn': profile.ogrn
+      };
+
+      Object.entries(fieldsMap).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+
+      const lastEl = document.getElementById('set-lastname');
+      const firstEl = document.getElementById('set-firstname');
+      const midEl = document.getElementById('set-middlename');
+      const compEl = document.getElementById('set-company');
+      const posEl = document.getElementById('set-position');
+      const phoneEl = document.getElementById('set-phone');
+      const innEl = document.getElementById('set-inn');
+      const emailEl = document.getElementById('set-email');
+
+      if (emailEl) emailEl.value = profile.email;
+      if (lastEl) lastEl.value = profile.lastName;
+      if (firstEl) firstEl.value = profile.firstName;
+      if (midEl) midEl.value = profile.middleName;
+      if (compEl) compEl.value = profile.company;
+      if (posEl) posEl.value = profile.position;
+      if (phoneEl) phoneEl.value = profile.phone;
+      if (innEl) innEl.value = profile.inn;
+
+      renderAvatar();
+    }
+
+    if (avatarInput) {
+      avatarInput.addEventListener('change', () => {
+        const file = avatarInput.files && avatarInput.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          profile.avatarDataUrl = String(reader.result || '');
+          persistProfile();
+          renderAvatar();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (avatarResetBtn) {
+      avatarResetBtn.addEventListener('click', () => {
+        profile.avatarDataUrl = '';
+        if (avatarInput) avatarInput.value = '';
+        persistProfile();
+        renderAvatar();
+      });
+    }
+
+    const orderModal = document.getElementById('order-modal');
+    const orderBackdrop = document.getElementById('order-modal-backdrop');
+    const orderCloseBtn = document.getElementById('order-modal-close');
+
+    function openOrderDetailModal(order) {
+      if (!orderModal) return;
+
+      document.getElementById('order-modal-title').textContent = 'Заказ ' + order.number;
+      const badge = document.getElementById('order-modal-badge');
+      if (badge) {
+        badge.textContent = order.statusLabel || order.status;
+        badge.className = 'order-badge ' + (order.badgeClass || 'order-badge--transit');
+      }
+
+      const createdEl = document.getElementById('order-modal-created');
+      if (createdEl) {
+        createdEl.textContent = 'Оформлен: ' + (order.createdAt || order.date);
+      }
+
+      const stagesEl = document.getElementById('order-modal-stages');
+      if (stagesEl) {
+        stagesEl.innerHTML = ORDER_STAGES_LIST.map((stageTitle, idx) => {
+          const stepNum = idx + 1;
+          const isDone =
+            order.filterCategory !== 'cancelled' &&
+            typeof order.currentStageIndex === 'number' &&
+            stepNum < order.currentStageIndex;
+          const isCurrent =
+            order.filterCategory !== 'cancelled' &&
+            stepNum === order.currentStageIndex;
+          const stateClass = isCurrent ? 'is-current' : isDone ? 'is-done' : 'is-upcoming';
+          const dateNote = (order.stageDates && order.stageDates[stepNum]) || '';
+
+          return `
+            <li class="order-stage ${stateClass}">
+              <span class="order-stage__num">${stepNum}.</span>
+              <div class="order-stage__info">
+                <div class="order-stage__line">
+                  <strong class="order-stage__title">${stageTitle}</strong>
+                  ${isCurrent ? '<span class="order-stage__tag">Текущий этап</span>' : ''}
+                </div>
+                ${dateNote ? `<span class="order-stage__date">${dateNote}</span>` : ''}
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      const itemsEl = document.getElementById('order-modal-items');
+      if (itemsEl) {
+        if (Array.isArray(order.lineItems) && order.lineItems.length) {
+          itemsEl.innerHTML = order.lineItems
+            .map(
+              (item) => `
+                <div class="order-readonly-card">
+                  <div class="order-readonly-card__media">
+                    <img
+                      src="${encodeURI(item.img)}"
+                      alt="${item.title}"
+                      class="order-readonly-card__img"
+                      onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2276%22 viewBox=%220 0 96 76%22%3E%3Crect width=%2296%22 height=%2276%22 rx=%226%22 fill=%22%23DCE8EF%22/%3E%3Cpath d=%22M32 38h32M48 22v32%22 stroke=%22%23245B78%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E';"
+                    >
+                  </div>
+                  <div class="order-readonly-card__body">
+                    <div class="order-readonly-card__top">
+                      <span class="order-readonly-card__sku">Артикул: ${item.sku}</span>
+                      ${item.customParams ? '<span class="order-custom-badge">По индивидуальным параметрам</span>' : ''}
+                    </div>
+                    <h4 class="order-readonly-card__title">${item.title}</h4>
+                    <p class="order-readonly-card__spec">Типоразмер: ${item.size}</p>
+                    <div class="order-readonly-card__props">
+                      <span>Марка стали: <strong>${item.grade}</strong></span>
+                      <span>Количество: <strong>${item.qty} шт.</strong></span>
+                    </div>
+                  </div>
+                  <div class="order-readonly-card__price">
+                    <span class="order-readonly-card__unit">За шт.: ${item.unitPrice}</span>
+                    <strong class="order-readonly-card__total">${item.lineTotal}</strong>
+                  </div>
+                </div>
+              `
+            )
+            .join('');
+        } else {
+          itemsEl.innerHTML = `
+            <div class="order-readonly-card">
+              <div class="order-readonly-card__body">
+                <h4 class="order-readonly-card__title">${order.items}</h4>
+                <p class="order-readonly-card__spec">${order.delivery}</p>
+                <p class="order-readonly-card__spec">${order.note}</p>
+              </div>
+              <div class="order-readonly-card__price">
+                <strong class="order-readonly-card__total">${order.totalPrice || order.sum}</strong>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const docsEl = document.getElementById('order-modal-docs');
+      if (docsEl) {
+        const docs = Array.isArray(order.documents) && order.documents.length
+          ? order.documents
+          : [
+              {
+                type: 'Документ',
+                name: 'Спецификация заказа ' + order.number + '.pdf',
+                meta: 'PDF',
+                href: 'docs/check.pdf'
+              }
+            ];
+
+        docsEl.innerHTML = docs
+          .map(
+            (doc) => `
+              <div class="order-doc-row">
+                <div>
+                  <span class="order-doc-row__type">${doc.type}</span>
+                  <strong class="order-doc-row__name">${doc.name}</strong>
+                  <span class="order-doc-row__meta">${doc.meta}</span>
+                </div>
+                <a href="${doc.href}" target="_blank" rel="noopener noreferrer" class="btn btn--outline order-doc-row__btn">
+                  Открыть
+                </a>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      orderModal.hidden = false;
+    }
+
+    function closeOrderModal() {
+      if (orderModal) orderModal.hidden = true;
+    }
+
+    if (orderBackdrop) orderBackdrop.addEventListener('click', closeOrderModal);
+    if (orderCloseBtn) orderCloseBtn.addEventListener('click', closeOrderModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (orderModal && !orderModal.hidden) {
+          closeOrderModal();
+        } else if (mainNav && mainNav.classList.contains('is-open')) {
+          setNavOpen(false);
+        }
+      }
+    });
+
+    function renderProfileOrdersBoard() {
+      const el = document.getElementById('orders-board-profile');
+      if (!el) return;
+
+      const previewOrders = ORDERS.slice(0, 3);
+      el.innerHTML = previewOrders
+        .map(
+          (ord) => `
+            <button type="button" class="order-row order-row--${ord.variant}" data-order-id="${ord.id}">
+              <span class="order-row__icon">
+                ${ORDER_ICONS[ord.variant] || ''}
+              </span>
+              <span class="order-row__body">
+                <span class="order-row__top">
+                  <strong class="order-row__number">${ord.number}</strong>
+                  <span class="order-badge ${ord.badgeClass || ('order-badge--' + ord.variant)}">${ord.statusLabel || ord.status}</span>
+                </span>
+                <span class="order-row__desc">${ord.summary}</span>
+              </span>
+            </button>
+          `
+        )
+        .join('');
+
+      el.querySelectorAll('.order-row').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = ORDERS.find((o) => o.id === btn.dataset.orderId);
+          if (found) openOrderDetailModal(found);
+        });
+      });
+    }
+
+    let activeOrderFilter = 'all';
+    let orderSearchQuery = '';
+
+    const ordersCatalogListEl = document.getElementById('orders-catalog-list');
+    const ordersSearchInput = document.getElementById('orders-search-input');
+    const ordersSearchClear = document.getElementById('orders-search-clear');
+    const orderFilterButtons = document.querySelectorAll('.orders-filter-btn');
+
+    function getFilteredOrders() {
+      const q = orderSearchQuery.trim().toLowerCase();
+      return ORDERS.filter((ord) => {
+        let matchesFilter = true;
+        if (activeOrderFilter === 'custom_request') {
+          matchesFilter =
+            ord.filterCategory === 'awaiting_manager' || Boolean(ord.isPersonalRequest);
+        } else if (activeOrderFilter !== 'all') {
+          matchesFilter = ord.filterCategory === activeOrderFilter;
+        }
+
+        const matchesSearch =
+          !q ||
+          ord.number.toLowerCase().includes(q) ||
+          ord.id.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function renderOrdersCatalog() {
+      if (!ordersCatalogListEl) return;
+      const list = getFilteredOrders();
+
+      if (!list.length) {
+        ordersCatalogListEl.innerHTML = `
+          <div class="orders-empty">
+            <p>Заказы по заданным параметрам не найдены.</p>
+          </div>
+        `;
+        return;
+      }
+
+      ordersCatalogListEl.innerHTML = list
+        .map(
+          (ord) => `
+            <article class="order-cart-card" data-order-id="${ord.id}">
+              <div class="order-cart-card__head">
+                <div class="order-cart-card__title-group">
+                  <h3 class="order-cart-card__number">Заказ ${ord.number}</h3>
+                  <span class="order-badge ${ord.badgeClass || 'order-badge--transit'}">${ord.statusLabel || ord.status}</span>
+                </div>
+                <button type="button" class="btn btn--primary order-cart-card__more" data-open-order="${ord.id}">
+                  Подробнее
+                </button>
+              </div>
+
+              <div class="order-cart-card__meta">
+                <div class="order-cart-card__stat">
+                  <span class="order-cart-card__label">Дата оформления</span>
+                  <strong class="order-cart-card__value">${ord.createdAt || ord.date}</strong>
+                </div>
+                <div class="order-cart-card__stat">
+                  <span class="order-cart-card__label">Количество изделий</span>
+                  <strong class="order-cart-card__value">${ord.itemsCountText || '—'}</strong>
+                </div>
+                <div class="order-cart-card__stat">
+                  <span class="order-cart-card__label">Стоимость</span>
+                  <strong class="order-cart-card__value">${ord.totalPrice || ord.sum}</strong>
+                </div>
+                <div class="order-cart-card__stat">
+                  <span class="order-cart-card__label">Планируемая готовность</span>
+                  <strong class="order-cart-card__value">${ord.estimatedReady || '—'}</strong>
+                </div>
+              </div>
+            </article>
+          `
+        )
+        .join('');
+
+      ordersCatalogListEl.querySelectorAll('.order-cart-card').forEach((card) => {
+        const ordId = card.dataset.orderId;
+        const found = ORDERS.find((o) => o.id === ordId);
+        if (!found) return;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          openOrderDetailModal(found);
+        });
+      });
+    }
+
+    if (ordersSearchInput) {
+      ordersSearchInput.addEventListener('input', () => {
+        orderSearchQuery = ordersSearchInput.value;
+        if (ordersSearchClear) {
+          ordersSearchClear.hidden = !orderSearchQuery.trim();
+        }
+        renderOrdersCatalog();
+      });
+    }
+
+    if (ordersSearchClear && ordersSearchInput) {
+      ordersSearchClear.addEventListener('click', () => {
+        ordersSearchInput.value = '';
+        orderSearchQuery = '';
+        ordersSearchClear.hidden = true;
+        renderOrdersCatalog();
+      });
+    }
+
+    orderFilterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeOrderFilter = btn.dataset.filter || 'all';
+        orderFilterButtons.forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        renderOrdersCatalog();
+      });
+    });
+
+    const tabButtons = document.querySelectorAll('.account-menu__item[data-tab]');
+    const panels = document.querySelectorAll('.account-panel');
+
+    function activateTab(target) {
+      tabButtons.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.tab === target);
+      });
+      panels.forEach((panel) => {
+        const isMatch = panel.id === 'panel-' + target;
+        panel.hidden = !isMatch;
+        panel.classList.toggle('is-active', isMatch);
+      });
+      if (mobileAccountMq.matches && mainNav && mainNav.classList.contains('is-open')) {
+        setNavOpen(false);
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab) {
+          activateTab(btn.dataset.tab);
+        }
+      });
+    });
+
+    const settingsForm = document.getElementById('account-settings-form');
+    const saveMsg = document.getElementById('settings-save-msg');
+
+    if (settingsForm) {
+      settingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const lastEl = document.getElementById('set-lastname');
+        const firstEl = document.getElementById('set-firstname');
+        const midEl = document.getElementById('set-middlename');
+        const compEl = document.getElementById('set-company');
+        const posEl = document.getElementById('set-position');
+        const phoneEl = document.getElementById('set-phone');
+        const innEl = document.getElementById('set-inn');
+        const emailEl = document.getElementById('set-email');
+
+        if (emailEl && emailEl.value.trim()) {
+          profile.email = emailEl.value.trim();
+        }
+        if (lastEl) profile.lastName = lastEl.value.trim() || profile.lastName;
+        if (firstEl) profile.firstName = firstEl.value.trim() || profile.firstName;
+        if (midEl) profile.middleName = midEl.value.trim();
+        if (compEl) profile.company = compEl.value.trim() || profile.company;
+        if (posEl) profile.position = posEl.value.trim() || profile.position;
+        if (phoneEl) phoneEl.value ? (profile.phone = phoneEl.value.trim()) : null;
+        if (innEl) profile.inn = innEl.value.trim() || profile.inn;
+
+        persistProfile();
+        renderProfile();
+
+        if (saveMsg) {
+          saveMsg.textContent = 'Изменения профиля сохранены.';
+          saveMsg.className = 'auth-form__message is-success';
+        }
+      });
+    }
+
+    const logoutBtn = document.getElementById('account-logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('stalira_user');
+        window.location.href = 'auth.html';
+      });
+    }
+
+    syncAccountMenuInNav();
+    renderProfile();
+    renderProfileOrdersBoard();
+    renderOrdersCatalog();
+  })();
+</script>
+</body>
+</html>

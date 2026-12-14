@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Индивидуальный заказ — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="main.html" class="logo">
+      <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+      <span class="logo__text">Сталира</span>
+    </a>
+
+    <nav class="nav">
+      <a href="catalog.html" class="nav__link">Каталог</a>
+      <a href="about.html" class="nav__link">О предприятии</a>
+      <a href="contacts.html" class="nav__link">Контакты</a>
+      <a href="help.html" class="nav__link">Помощь</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+        <img src="img/search.svg" alt="" class="header__action-icon">
+      </a>
+
+      <a href="account.html" class="header__action header__action--profile" aria-label="Профиль">
+        <svg class="header__action-icon" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="cart.html" class="header__action header__action--cart" aria-label="Корзина">
+        <svg class="header__action-icon" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4.52734 4.52707L6.9543 4.46524C7.47863 4.45202 7.99055 4.62586 8.39841 4.95562C8.80627 5.28539 9.08344 5.74956 9.1803 6.26503L15.1207 37.948C15.2155 38.4544 15.4844 38.9118 15.8808 39.2408C16.2773 39.5699 16.7763 39.75 17.2915 39.75H39.7503M39.7503 39.75C37.311 39.75 35.3336 41.7274 35.3336 44.1667C35.3336 46.6059 37.311 48.5833 39.7503 48.5833C42.1895 48.5833 44.1669 46.6059 44.1669 44.1667C44.1669 41.7274 42.1895 39.75 39.7503 39.75ZM10.0769 11.0417H46.3708C46.6995 11.041 47.0241 11.1137 47.321 11.2544C47.618 11.3951 47.8798 11.6003 48.0873 11.8551C48.2949 12.1098 48.443 12.4077 48.5208 12.7269C48.5987 13.0462 48.6043 13.3788 48.5372 13.7005L46.2715 27.4496C46.0522 28.4466 45.4943 29.3368 44.6927 29.9689C43.8911 30.601 42.8953 30.9359 41.8747 30.9167H13.8023M22.0836 44.1667C22.0836 46.6059 20.1062 48.5833 17.6669 48.5833C15.2277 48.5833 13.2503 46.6059 13.2503 44.1667C13.2503 41.7274 15.2277 39.75 17.6669 39.75C20.1062 39.75 22.0836 41.7274 22.0836 44.1667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+    </div>
+  </div>
+</header>
+
+  <main class="custom-order-page">
+    <div class="container">
+
+      <div class="custom-order-card">
+        <div class="custom-order-head">
+          <h1 class="custom-order-title">Отправьте чертёж на расчёт производства</h1>
+          <p class="custom-order-lead">
+            Расскажите, какое изделие нужно изготовить. Подготовьте чертёж, эскиз или техническое задание и укажите известные параметры заказа.
+          </p>
+        </div>
+
+        <div class="custom-order-info-grid">
+          <div class="custom-order-info-col">
+            <h2 class="custom-order-subhead">Что указать для расчёта</h2>
+            <ul class="custom-order-bullets">
+              <li>Марку стали или сплава, толщину металла и габариты изделия.</li>
+              <li>Количество изделий в партии и планируемую повторяемость заказов.</li>
+              <li>Необходимые операции: токарная и фрезерная обработка, резка, гибка, термообработка, покрытие.</li>
+              <li>Желаемый срок изготовления и контакт для обратной связи.</li>
+            </ul>
+          </div>
+
+          <div class="custom-order-info-col">
+            <h2 class="custom-order-subhead">Обсудим вашу задачу</h2>
+            <p class="custom-order-text">
+              Если часть параметров пока не определена, опишите задачу и укажите, что нужно уточнить.
+            </p>
+            <p class="custom-order-text custom-order-text--strong">
+              Объём партии, стоимость и сроки обсуждаем индивидуально.
+            </p>
+            <a href="contacts.html" class="btn btn--outline custom-order-contacts-btn">
+              Контакты производства
+            </a>
+            <p class="custom-order-caption">
+              На странице контактов — телефон и электронная почта для обращения.
+            </p>
+          </div>
+        </div>
+
+        <!-- Подсказка про индивидуальные правки к изделию из каталога -->
+        <div class="custom-catalog-box" id="catalog-modification-box">
+          <div class="custom-catalog-box__intro">
+            <p class="custom-catalog-box__question">
+              Может ли быть, что вам нужны индивидуальные правки в изделие из каталога?
+            </p>
+            <p class="custom-catalog-box__desc">
+              Выберите подходящую позицию в каталоге — она подставится в форму, и вы сможете указать конкретные изменения по размерам, посадкам, отверстиям или обработке.
+            </p>
+            <div class="custom-catalog-box__cta">
+              <a href="catalog.html?pickForCustom=1" class="btn btn--outline custom-catalog-box__btn" id="pick-from-catalog-btn">
+                Выбрать изделие из каталога
+              </a>
+            </div>
+          </div>
+
+          <!-- Выбранное из каталога изделие и поле для правок -->
+          <div class="selected-catalog-item" id="selected-catalog-item" hidden>
+            <div class="selected-catalog-item__header">
+              <div class="selected-catalog-item__product">
+                <img src="" alt="" class="selected-catalog-item__img" id="selected-catalog-img">
+                <div class="selected-catalog-item__meta">
+                  <strong class="selected-catalog-item__title" id="selected-catalog-title"></strong>
+                  <span class="selected-catalog-item__badge">Изделие из каталога</span>
+                  <span class="selected-catalog-item__sku" id="selected-catalog-sku"></span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="selected-catalog-item__remove"
+                id="clear-catalog-item-btn"
+                aria-label="Удалить выбранное изделие"
+                title="Удалить выбранное изделие"
+              >&times;</button>
+            </div>
+
+            <div class="form-group selected-catalog-item__changes">
+              <label for="co-mod-changes" class="custom-order-label">
+                Какие индивидуальные правки нужно внести в это изделие? <span class="req-mark">*</span>
+              </label>
+              <textarea
+                id="co-mod-changes"
+                name="modChanges"
+                class="custom-order-textarea"
+                rows="3"
+                placeholder="Например: изменить посадочный диаметр с Ø 32 мм на Ø 36 мм, добавить резьбовое отверстие М8 и фаску 1,5×45°."
+              ></textarea>
+              <span class="field-error-msg" id="err-mod-changes" hidden></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="custom-order-form" id="custom-order-form" novalidate>
+          <div class="custom-order-row-two">
+            <div class="form-group">
+              <label for="co-name" class="custom-order-label">Ваше имя <span class="req-mark">*</span></label>
+              <input type="text" id="co-name" name="name" class="custom-order-input" placeholder="Как к вам обращаться?" required>
+              <span class="field-error-msg" id="err-name" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="co-contact" class="custom-order-label">Телефон или email <span class="req-mark">*</span></label>
+              <input type="text" id="co-contact" name="contact" class="custom-order-input" placeholder="Как с вами связаться?" required>
+              <span class="field-error-msg" id="err-contact" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="co-batch" class="custom-order-label">Количество изделий в партии</label>
+            <input type="text" id="co-batch" name="batch" class="custom-order-input" placeholder="Например: 100 шт., повторный заказ ежемесячно">
+            <span class="field-error-msg" id="err-batch" hidden></span>
+          </div>
+
+          <div class="form-group">
+            <label for="co-description" class="custom-order-label">Что нужно изготовить? <span class="req-mark">*</span></label>
+            <textarea id="co-description" name="description" class="custom-order-textarea" rows="5" placeholder="Опишите изделие, марку стали, нужные операции и желаемый срок." required></textarea>
+            <span class="field-error-msg" id="err-description" hidden></span>
+          </div>
+
+          <div class="form-group">
+            <label for="co-files" class="custom-order-label">Чертёж, эскиз или техническое задание</label>
+            <div class="custom-dropzone" id="co-dropzone">
+              <p class="custom-dropzone__hint">Выберите файлы или перетащите их сюда. Файлы можно добавлять по одному.</p>
+              <div class="custom-dropzone__bar">
+                <button type="button" class="custom-dropzone__btn" id="co-select-files-btn">Выбрать файлы</button>
+                <span class="custom-dropzone__status" id="co-files-status">Файл не выбран</span>
+              </div>
+              <ul class="custom-dropzone__list" id="co-files-list" hidden></ul>
+              <input type="file" id="co-files" name="files" multiple accept=".pdf,.dxf,.dwg,.step,.stp,.iges,.igs,.jpg,.jpeg,.png" hidden>
+            </div>
+            <p class="custom-order-help">
+              До 5 файлов, каждый до 20 МБ, суммарно до 50 МБ: PDF, DXF, DWG, STEP, STP, IGES, IGS, JPG или PNG.
+            </p>
+          </div>
+
+          <div class="form-group custom-order-agree">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="co-agree" name="agree" required>
+              <span>
+                Я согласен на обработку персональных данных для рассмотрения заявки и обратной связи.
+                <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>.
+              </span>
+            </label>
+            <span class="field-error-msg" id="err-agree" hidden></span>
+          </div>
+
+          <div class="custom-order-actions">
+            <button type="submit" class="btn btn--primary custom-order-submit">
+              Отправить заявку на расчёт
+            </button>
+            <p class="custom-order-footer-note">
+              Заявка поступит нашему менеджеру. Объём партии, стоимость и сроки обсуждаем индивидуально.
+            </p>
+          </div>
+
+          <div class="custom-order-feedback" id="co-feedback" role="status" hidden></div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <br><a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script>
+    (function () {
+    // 0. Бургер-меню в шапке (работает на всех страницах, где есть #burger-btn и #main-nav)
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+      const MAX_FILES = 5;
+      const MAX_SINGLE_BYTES = 20 * 1024 * 1024;
+      const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
+      const ALLOWED_EXTS = ['.pdf', '.dxf', '.dwg', '.step', '.stp', '.iges', '.igs', '.jpg', '.jpeg', '.png'];
+      const STORAGE_KEY_PICKED_PRODUCT = 'stalira_custom_picked_product';
+
+      const form = document.getElementById('custom-order-form');
+      const nameInput = document.getElementById('co-name');
+      const contactInput = document.getElementById('co-contact');
+      const batchInput = document.getElementById('co-batch');
+      const descInput = document.getElementById('co-description');
+      const agreeInput = document.getElementById('co-agree');
+
+      const selectedCatalogBox = document.getElementById('selected-catalog-item');
+      const selectedCatalogImg = document.getElementById('selected-catalog-img');
+      const selectedCatalogTitle = document.getElementById('selected-catalog-title');
+      const selectedCatalogSku = document.getElementById('selected-catalog-sku');
+      const clearCatalogBtn = document.getElementById('clear-catalog-item-btn');
+      const modChangesInput = document.getElementById('co-mod-changes');
+
+      const errName = document.getElementById('err-name');
+      const errContact = document.getElementById('err-contact');
+      const errBatch = document.getElementById('err-batch');
+      const errDescription = document.getElementById('err-description');
+      const errModChanges = document.getElementById('err-mod-changes');
+      const errAgree = document.getElementById('err-agree');
+
+      const dropzone = document.getElementById('co-dropzone');
+      const selectBtn = document.getElementById('co-select-files-btn');
+      const fileInput = document.getElementById('co-files');
+      const statusEl = document.getElementById('co-files-status');
+      const filesListEl = document.getElementById('co-files-list');
+      const feedbackEl = document.getElementById('co-feedback');
+
+      let attachedFiles = [];
+      let pickedCatalogProduct = null;
+
+      function resolvePickedCatalogProduct() {
+        const params = new URLSearchParams(window.location.search);
+        const paramSku = (params.get('sku') || '').trim();
+        const paramName = (params.get('name') || '').trim();
+        const paramImg = (params.get('img') || '').trim();
+
+        let fromCatalog = null;
+        if (params.get('fromCatalog') === '1') {
+          try {
+            fromCatalog = JSON.parse(localStorage.getItem(STORAGE_KEY_PICKED_PRODUCT) || 'null');
+          } catch (e) {
+            fromCatalog = null;
+          }
+        }
+
+        if (fromCatalog && (fromCatalog.sku || fromCatalog.name)) {
+          return {
+            sku: fromCatalog.sku || 'КАТ',
+            name: fromCatalog.name || 'Изделие из каталога',
+            img: fromCatalog.img || 'img/gear transmission.png'
+          };
+        }
+
+        if (paramSku || paramName) {
+          let found = null;
+          if (typeof PRODUCTS_DATA !== 'undefined' && Array.isArray(PRODUCTS_DATA)) {
+            found = PRODUCTS_DATA.find((p) => p.sku === paramSku) || null;
+          }
+          return {
+            sku: found ? found.sku : (paramSku || 'КАТ'),
+            name: found ? found.name : (paramName || 'Изделие из каталога'),
+            img: found ? found.img : (paramImg || 'img/gear transmission.png')
+          };
+        }
+
+        return null;
+      }
+
+      function renderPickedCatalogProduct() {
+        if (!pickedCatalogProduct) {
+          if (selectedCatalogBox) selectedCatalogBox.hidden = true;
+          if (selectedCatalogImg) {
+            selectedCatalogImg.src = '';
+            selectedCatalogImg.alt = '';
+          }
+          if (selectedCatalogTitle) selectedCatalogTitle.textContent = '';
+          if (selectedCatalogSku) selectedCatalogSku.textContent = '';
+          return;
+        }
+
+        if (selectedCatalogBox) selectedCatalogBox.hidden = false;
+        if (selectedCatalogImg) {
+          selectedCatalogImg.src = encodeURI(pickedCatalogProduct.img || 'img/gear transmission.png');
+          selectedCatalogImg.alt = pickedCatalogProduct.name || 'Изделие из каталога';
+        }
+        if (selectedCatalogTitle) selectedCatalogTitle.textContent = pickedCatalogProduct.name;
+        if (selectedCatalogSku) {
+          selectedCatalogSku.textContent = pickedCatalogProduct.sku ? `Артикул: ${pickedCatalogProduct.sku}` : '';
+        }
+
+        if (descInput && !descInput.value.trim()) {
+          descInput.value = `Индивидуальные правки к изделию «${pickedCatalogProduct.name}» (${pickedCatalogProduct.sku}).`;
+        }
+      }
+
+      pickedCatalogProduct = resolvePickedCatalogProduct();
+      renderPickedCatalogProduct();
+
+      if (clearCatalogBtn) {
+        clearCatalogBtn.addEventListener('click', () => {
+          pickedCatalogProduct = null;
+          try {
+            localStorage.removeItem(STORAGE_KEY_PICKED_PRODUCT);
+          } catch (e) {}
+          if (modChangesInput) {
+            modChangesInput.value = '';
+            setFieldError(modChangesInput, errModChanges, '');
+          }
+          renderPickedCatalogProduct();
+        });
+      }
+
+      function setFieldError(inputEl, errEl, message) {
+        if (!inputEl || !errEl) return;
+        if (message) {
+          inputEl.classList.add('is-error');
+          errEl.textContent = message;
+          errEl.hidden = false;
+        } else {
+          inputEl.classList.remove('is-error');
+          errEl.textContent = '';
+          errEl.hidden = true;
+        }
+      }
+
+      function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' Б';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+      }
+
+      function showErrorBanner(msg) {
+        if (!feedbackEl) return;
+        feedbackEl.className = 'custom-order-feedback is-error';
+        feedbackEl.textContent = msg;
+        feedbackEl.hidden = false;
+      }
+
+      function showSuccessBanner(msg) {
+        if (!feedbackEl) return;
+        feedbackEl.className = 'custom-order-feedback is-success';
+        feedbackEl.textContent = msg;
+        feedbackEl.hidden = false;
+      }
+
+      function renderFiles() {
+        if (attachedFiles.length === 0) {
+          statusEl.textContent = 'Файл не выбран';
+          filesListEl.innerHTML = '';
+          filesListEl.hidden = true;
+          return;
+        }
+
+        statusEl.textContent =
+          attachedFiles.length === 1
+            ? attachedFiles[0].name
+            : `Выбрано файлов: ${attachedFiles.length}`;
+
+        filesListEl.hidden = false;
+        filesListEl.innerHTML = attachedFiles
+          .map(
+            (file, index) => `
+            <li class="custom-dropzone__file">
+              <span class="custom-dropzone__file-name">${file.name} (${formatSize(file.size)})</span>
+              <button type="button" class="custom-dropzone__remove" data-index="${index}" aria-label="Удалить файл">&times;</button>
+            </li>
+          `
+          )
+          .join('');
+
+        filesListEl.querySelectorAll('.custom-dropzone__remove').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            attachedFiles.splice(idx, 1);
+            renderFiles();
+          });
+        });
+      }
+
+      function addFiles(incoming) {
+        if (feedbackEl) feedbackEl.hidden = true;
+        const list = Array.from(incoming || []);
+        if (!list.length) return;
+
+        for (const file of list) {
+          if (attachedFiles.length >= MAX_FILES) {
+            showErrorBanner(`Можно прикрепить не более ${MAX_FILES} файлов.`);
+            break;
+          }
+
+          const lowerName = file.name.toLowerCase();
+          const hasValidExt = ALLOWED_EXTS.some((ext) => lowerName.endsWith(ext));
+          if (!hasValidExt) {
+            showErrorBanner(`Формат файла «${file.name}» не поддерживается.`);
+            continue;
+          }
+
+          if (file.size > MAX_SINGLE_BYTES) {
+            showErrorBanner(`Файл «${file.name}» превышает лимит 20 МБ.`);
+            continue;
+          }
+
+          const currentTotal = attachedFiles.reduce((acc, f) => acc + f.size, 0);
+          if (currentTotal + file.size > MAX_TOTAL_BYTES) {
+            showErrorBanner('Суммарный размер файлов не должен превышать 50 МБ.');
+            break;
+          }
+
+          const duplicate = attachedFiles.some(
+            (f) => f.name === file.name && f.size === file.size
+          );
+          if (!duplicate) {
+            attachedFiles.push(file);
+          }
+        }
+
+        renderFiles();
+      }
+
+      if (selectBtn) {
+        selectBtn.addEventListener('click', () => fileInput.click());
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          addFiles(e.target.files);
+          fileInput.value = '';
+        });
+      }
+
+      if (dropzone) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropzone.classList.add('is-dragover');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('is-dragover');
+          });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+          if (e.dataTransfer && e.dataTransfer.files) {
+            addFiles(e.dataTransfer.files);
+          }
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showSuccessBanner(
+          'Заявка на расчёт отправлена и добавлена в состав заказа. Специалист производства свяжется с вами для уточнения деталей.'
+        );
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="main.html" class="logo">
+        <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+        <span class="logo__text">Сталира</span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="catalog.html" class="nav__link">Каталог</a>
+        <a href="about.html" class="nav__link">О предприятии</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="help.html" class="nav__link">Помощь</a>
+      </nav>
+
+      <!-- Шапка с поиском, входом и бургером -->
+      <div class="header__actions">
+        <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+          <img src="img/search.svg" alt="" class="header__action-icon">
+        </a>
+        <a href="auth.html" class="header__action header__action--user">
+          <span>Вход</span>
+        </a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+          <span class="burger-btn__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="catalog-page">
+    <div class="container catalog-layout">
+
+      <!-- Левая колонка на десктопе / всплывающее окно фильтров на мобильных -->
+      <div class="filters-backdrop" id="filters-backdrop" hidden></div>
+      <aside class="sidebar" id="catalog-sidebar" aria-label="Фильтр продукции">
+        <div class="sidebar__mobile-head">
+          <h2 class="sidebar__mobile-title">Фильтры</h2>
+          <button type="button" class="filters-modal__close" id="filters-close-btn" aria-label="Закрыть фильтры">&times;</button>
+        </div>
+
+        <h2 class="sidebar__title">Фильтр продукции</h2>
+
+        <div class="filter-groups" id="filter-groups">
+          <!-- Категория -->
+          <details class="filter-group" open>
+            <summary class="filter-group__header">
+              <span>Категория</span>
+              <span class="filter-group__chevron"></span>
+            </summary>
+            <div class="filter-group__body">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="category" value="drives">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Приводные узлы и передачи</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="category" value="fasteners">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Крепёж и метизы</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="category" value="shafts">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Валы и шестерни</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="category" value="housings">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Корпусные детали и опоры</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="category" value="bushings">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Втулки и кронштейны</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Тип изделия -->
+          <details class="filter-group" open>
+            <summary class="filter-group__header">
+              <span>Тип изделия</span>
+              <span class="filter-group__chevron"></span>
+            </summary>
+            <div class="filter-group__body">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="piston-rod">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Шатунно-поршневые узлы</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="bevel-gear">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Зубчатые передачи и колёса</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="screws">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Саморезы и винты</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="gear-shafts">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Шестерни-валы</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="shafts">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Валы</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="brackets">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Кронштейны</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="bushings">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Втулки</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="housing-blocks">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Корпусные блоки</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="type" value="rotors">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Роторы</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Материал -->
+          <details class="filter-group">
+            <summary class="filter-group__header">
+              <span>Материал</span>
+              <span class="filter-group__chevron"></span>
+            </summary>
+            <div class="filter-group__body">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="material" value="structural-steel">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Конструкционная сталь</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="material" value="stainless-steel">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Нержавеющая сталь</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="material" value="alloy-steel">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Легированная сталь</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="material" value="bronze-brass">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Бронза и латунь</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Марка стали -->
+          <details class="filter-group">
+            <summary class="filter-group__header">
+              <span>Марка стали</span>
+              <span class="filter-group__chevron"></span>
+            </summary>
+            <div class="filter-group__body">
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="grade" value="st3">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Ст3сп / Ст3пс</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="grade" value="45">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">Сталь 45</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="grade" value="40x">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">40Х</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="grade" value="09g2s">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">09Г2С</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" class="checkbox__input" name="grade" value="12x18n10t">
+                <span class="checkbox__box"></span>
+                <span class="checkbox__label">12Х18Н10Т</span>
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="sidebar__mobile-footer">
+          <button type="button" class="btn btn--outline filters-modal__reset" id="filters-reset-btn">Сбросить</button>
+          <button type="button" class="btn btn--primary filters-modal__apply" id="filters-apply-btn">Применить</button>
+        </div>
+      </aside>
+
+      <!-- Правая колонка: Поиск + кнопка фильтров (на мобильных), сетка товаров и блок заявки -->
+      <div class="catalog-content">
+        <div class="catalog-toolbar">
+          <form class="search-bar" id="catalog-search-form" action="#" method="get">
+            <input
+              type="text"
+              id="search-input"
+              name="q"
+              class="search-bar__input"
+              placeholder="Введите название изделия или артикул"
+              aria-label="Введите название изделия или артикул"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              class="search-bar__clear"
+              id="search-clear-btn"
+              aria-label="Очистить поиск"
+              hidden
+            >
+              &times;
+            </button>
+            <button type="submit" class="search-bar__btn" aria-label="Найти изделие">
+              <svg class="search-bar__icon" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 14C26 20.6274 20.6274 26 14 26C7.37258 26 2 20.6274 2 14C2 7.37258 7.37258 2 14 2C20.6274 2 26 7.37258 26 14Z" stroke-width="4" stroke="#245B78"/>
+                <path d="M24 24L36 36" stroke-width="4" stroke-linecap="round" stroke="#245B78"/>
+              </svg>
+            </button>
+          </form>
+
+          <button
+            type="button"
+            class="mobile-filter-btn"
+            id="mobile-filter-open-btn"
+            aria-label="Открыть фильтры"
+            aria-expanded="false"
+            aria-controls="catalog-sidebar"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 5H17M6 10H14M8.5 15H11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Фильтр</span>
+            <span class="mobile-filter-btn__count" id="mobile-filter-count" hidden>0</span>
+          </button>
+        </div>
+
+        <!-- Сетка товаров (заполняется из PRODUCTS_DATA) -->
+        <section class="products-grid" id="catalog-grid" aria-label="Список изделий"></section>
+
+        <!-- Блок «Не нашлось ничего нужного?» -->
+        <section class="custom-order" id="catalog-custom-order">
+          <h2 class="custom-order__title">Не нашлось ничего нужного?</h2>
+          <p class="custom-order__text">
+            Изготовим металлоизделие по вашему чертежу или техническому заданию.
+            Отправьте нам документацию, укажите необходимые характеристики и количество изделий.
+            Наши специалисты рассмотрят заявку и свяжутся с вами для уточнения деталей.
+          </p>
+          <a href="custom-order.html" class="btn btn--primary">Оставить заявку</a>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script>
+    (function () {
+      // 0. Бургер-меню в шапке
+      const burgerBtn = document.getElementById('burger-btn');
+      const mainNav = document.getElementById('main-nav');
+      if (burgerBtn && mainNav) {
+        burgerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = mainNav.classList.toggle('is-open');
+          burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mainNav.addEventListener('click', (e) => {
+          if (e.target.closest('.nav__link')) {
+            mainNav.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.header')) {
+            mainNav.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (typeof PRODUCTS_DATA === 'undefined' || !Array.isArray(PRODUCTS_DATA)) return;
+
+      const sidebarEl = document.getElementById('catalog-sidebar');
+      const backdropEl = document.getElementById('filters-backdrop');
+      const openFiltersBtn = document.getElementById('mobile-filter-open-btn');
+      const closeFiltersBtn = document.getElementById('filters-close-btn');
+      const applyFiltersBtn = document.getElementById('filters-apply-btn');
+      const resetFiltersBtn = document.getElementById('filters-reset-btn');
+      const filterCountEl = document.getElementById('mobile-filter-count');
+
+      const gridEl = document.getElementById('catalog-grid');
+      const searchForm = document.getElementById('catalog-search-form');
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('search-clear-btn');
+      const checkboxes = Array.from(document.querySelectorAll('.filter-groups input[type="checkbox"]'));
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const isPickForCustom = urlParams.get('pickForCustom') === '1';
+      const customOrderBlock = document.getElementById('catalog-custom-order');
+      if (customOrderBlock) {
+        customOrderBlock.hidden = isPickForCustom;
+      }
+
+      function openFiltersModal() {
+        if (!sidebarEl || !backdropEl) return;
+        sidebarEl.classList.add('is-modal-open');
+        backdropEl.hidden = false;
+        document.body.classList.add('is-filters-locked');
+        if (openFiltersBtn) openFiltersBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeFiltersModal() {
+        if (!sidebarEl || !backdropEl) return;
+        sidebarEl.classList.remove('is-modal-open');
+        backdropEl.hidden = true;
+        document.body.classList.remove('is-filters-locked');
+        if (openFiltersBtn) openFiltersBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openFiltersBtn) openFiltersBtn.addEventListener('click', openFiltersModal);
+      if (closeFiltersBtn) closeFiltersBtn.addEventListener('click', closeFiltersModal);
+      if (applyFiltersBtn) applyFiltersBtn.addEventListener('click', closeFiltersModal);
+      if (backdropEl) backdropEl.addEventListener('click', closeFiltersModal);
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+          });
+          updateFilterCount();
+          renderProducts();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebarEl && sidebarEl.classList.contains('is-modal-open')) {
+          closeFiltersModal();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && sidebarEl && sidebarEl.classList.contains('is-modal-open')) {
+          closeFiltersModal();
+        }
+      });
+
+      function updateFilterCount() {
+        if (!filterCountEl) return;
+        const count = checkboxes.filter((cb) => cb.checked).length;
+        filterCountEl.textContent = String(count);
+        filterCountEl.hidden = count === 0;
+      }
+
+      // Применяем параметры фильтрации из URL
+      ['category', 'type', 'material', 'grade'].forEach((groupName) => {
+        const paramValues = urlParams.getAll(groupName);
+        if (paramValues.length > 0) {
+          checkboxes.forEach((cb) => {
+            if (cb.name === groupName && paramValues.includes(cb.value)) {
+              cb.checked = true;
+              const details = cb.closest('details');
+              if (details) details.open = true;
+            }
+          });
+        }
+      });
+
+      const initialQuery = urlParams.get('q');
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+      }
+
+      function getSelectedByName(name) {
+        return checkboxes
+          .filter((cb) => cb.name === name && cb.checked)
+          .map((cb) => cb.value);
+      }
+
+      function matchesFilters(item) {
+        const selectedCategories = getSelectedByName('category');
+        const selectedTypes = getSelectedByName('type');
+        const selectedMaterials = getSelectedByName('material');
+        const selectedGrades = getSelectedByName('grade');
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (selectedCategories.length > 0 && !selectedCategories.includes(item.categorySlug)) {
+          return false;
+        }
+        if (selectedTypes.length > 0 && !selectedTypes.includes(item.typeSlug)) {
+          return false;
+        }
+        if (
+          selectedMaterials.length > 0 &&
+          !selectedMaterials.some((m) => Array.isArray(item.materials) && item.materials.includes(m))
+        ) {
+          return false;
+        }
+        if (
+          selectedGrades.length > 0 &&
+          !selectedGrades.some((g) => Array.isArray(item.grades) && item.grades.includes(g))
+        ) {
+          return false;
+        }
+        if (query) {
+          const inName = item.name.toLowerCase().includes(query);
+          const inSku = item.sku.toLowerCase().includes(query);
+          const inDesc = (item.description || '').toLowerCase().includes(query);
+          if (!inName && !inSku && !inDesc) return false;
+        }
+        return true;
+      }
+
+      function syncSearchUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const q = searchInput.value.trim();
+        if (q) {
+          params.set('q', q);
+        } else {
+          params.delete('q');
+        }
+        const nextUrl =
+          window.location.pathname +
+          (params.toString() ? '?' + params.toString() : '') +
+          window.location.hash;
+        window.history.replaceState({}, '', nextUrl);
+      }
+
+      function updateClearButton() {
+        if (!clearBtn) return;
+        clearBtn.hidden = searchInput.value.length === 0;
+      }
+
+      function renderProducts() {
+        const filtered = PRODUCTS_DATA.filter(matchesFilters);
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = `
+            <div class="catalog-empty">
+              <p>По выбранным параметрам изделия не найдены.</p>
+            </div>
+          `;
+          return;
+        }
+
+        gridEl.innerHTML = filtered
+          .map(
+            (item) => `
+            <article class="product-item" data-sku="${item.sku}">
+              <a href="product.html?sku=${encodeURIComponent(item.sku)}" class="product-item__link">
+                <div class="product-item__media">
+                  <img src="${encodeURI(item.img)}" alt="${item.name}" class="product-item__img">
+                </div>
+                <div class="product-item__body">
+                  <h3 class="product-item__title">${item.name}</h3>
+                  <p class="product-item__sku">Артикул: ${item.sku}</p>
+                </div>
+              </a>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          updateFilterCount();
+          renderProducts();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        updateClearButton();
+        syncSearchUrl();
+        renderProducts();
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          updateClearButton();
+          syncSearchUrl();
+          renderProducts();
+          searchInput.focus();
+        });
+      }
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        syncSearchUrl();
+        renderProducts();
+      });
+
+      if (window.location.hash === '#search-input') {
+        searchInput.focus();
+      }
+
+      // Режим выбора изделия для индивидуальных правок
+      if (isPickForCustom) {
+        const catalogContent = document.querySelector('.catalog-content');
+        if (catalogContent && !document.getElementById('custom-pick-banner')) {
+          const banner = document.createElement('div');
+          banner.id = 'custom-pick-banner';
+          banner.style.cssText =
+            'margin-bottom:18px;padding:12px 16px;border-radius:6px;background:#DCE8EF;border:1px solid #245B78;color:#172B38;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;';
+          banner.innerHTML =
+            '<span><strong>Выбор изделия для правок:</strong> нажмите на карточку товара, чтобы подставить его в форму индивидуального заказа.</span>' +
+            '<a href="custom-order.html" style="font-weight:600;color:#245B78;text-decoration:underline;white-space:nowrap;">Назад в форму</a>';
+          catalogContent.prepend(banner);
+        }
+
+        gridEl.addEventListener('click', (e) => {
+          const card = e.target.closest('.product-item');
+          if (!card) return;
+          e.preventDefault();
+
+          const sku = card.dataset.sku || '';
+          const matched = PRODUCTS_DATA.find((p) => p.sku === sku);
+          const name = (matched && matched.name) ||
+            (card.querySelector('.product-item__title') && card.querySelector('.product-item__title').textContent.trim()) ||
+            'Изделие из каталога';
+          const img = (matched && matched.img) ||
+            (card.querySelector('.product-item__img') && card.querySelector('.product-item__img').getAttribute('src')) ||
+            'img/gear transmission.png';
+
+          localStorage.setItem(
+            'stalira_custom_picked_product',
+            JSON.stringify({ sku, name, img })
+          );
+
+          const nextQuery = new URLSearchParams({
+            fromCatalog: '1',
+            sku,
+            name
+          });
+          window.location.href = `custom-order.html?${nextQuery.toString()}`;
+        });
+      }
+
+      updateFilterCount();
+      updateClearButton();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>

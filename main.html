@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сталира — Металлоизделия для ваших производственных задач</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Тонкий индикатор прогресса прокрутки -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="main.html" class="logo">
+        <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+        <span class="logo__text">Сталира</span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="catalog.html" class="nav__link">Каталог</a>
+        <a href="about.html" class="nav__link">О предприятии</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="help.html" class="nav__link">Помощь</a>
+      </nav>
+
+      <!-- Вариант 2: шапка с поиском и входом -->
+      <div class="header__actions">
+        <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+          <img src="img/search.svg" alt="" class="header__action-icon">
+        </a>
+        <a href="auth.html" class="header__action header__action--user">
+          <span>Вход</span>
+        </a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран (Hero) -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__media reveal-on-scroll">
+          <img src="img/hero-gears.png" alt="Шестерни и металлоизделия" class="hero__img">
+        </div>
+        <div class="hero__content reveal-on-scroll">
+          <h1 class="hero__title">
+            <span class="hero__line">Металлоизделия для ваших</span>
+            <span class="hero__line">производственных задач</span>
+          </h1>
+          <p class="hero__desc">
+            Изготовление и продажа стандартных деталей и изделий по индивидуальным чертежам для предприятий, мастерских, промышленности и строительства. Принимаем заказы на единичные детали и крупные партии, а также помогаем с уточнением параметров изделия по техническому заданию.
+          </p>
+          <div class="hero__buttons">
+            <a href="catalog.html" class="btn btn--primary">Перейти в каталог</a>
+            <a href="custom-order.html" class="btn btn--primary">Оставить заявку</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему выбирают нас? -->
+    <section class="benefits reveal-on-scroll reveal-fast">
+      <div class="container">
+        <h2 class="section-title">Почему выбирают нас?</h2>
+        <div class="benefits__grid">
+
+          <article class="benefit-card reveal-on-scroll reveal-fast">
+            <div class="benefit-card__visual">
+              <img src="img/benefit-range.png" alt="Широкий ассортимент">
+            </div>
+            <div class="benefit-card__body">
+              <h3 class="benefit-card__title">Широкий ассортимент</h3>
+              <p class="benefit-card__text">Возможность подобрать изделие под конкретную задачу</p>
+            </div>
+          </article>
+
+          <article class="benefit-card reveal-on-scroll reveal-fast">
+            <div class="benefit-card__visual">
+              <img src="img/benefit-process.png" alt="Прозрачность на каждом этапе">
+            </div>
+            <div class="benefit-card__body">
+              <h3 class="benefit-card__title">Прозрачность на каждом этапе</h3>
+              <p class="benefit-card__text">Оформление заказа, его статус и история сохраняются в личном кабинете</p>
+            </div>
+          </article>
+
+          <article class="benefit-card reveal-on-scroll reveal-fast">
+            <div class="benefit-card__visual">
+              <img src="img/benefit-order.png" alt="Заказ без лишних сложностей">
+            </div>
+            <div class="benefit-card__body">
+              <h3 class="benefit-card__title">Заказ без лишних сложностей</h3>
+              <p class="benefit-card__text">Оформление как через каталог, так и по индивидуальному чертежу — без лишней путаницы</p>
+            </div>
+          </article>
+
+          <article class="benefit-card reveal-on-scroll reveal-fast">
+            <div class="benefit-card__visual">
+              <img src="img/benefit-handshake.png" alt="Индивидуальный подход">
+            </div>
+            <div class="benefit-card__body">
+              <h3 class="benefit-card__title">Индивидуальный подход</h3>
+              <p class="benefit-card__text">Работа со стандартными изделиями и нестандартными требованиями</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Популярное в каталоге -->
+    <section id="catalog" class="popular reveal-on-scroll reveal-from-left">
+      <div class="container">
+        <h2 class="section-title section-title--light">Популярное в каталоге</h2>
+
+        <div class="popular__grid">
+          <!-- Карточка 1 -->
+          <a href="product.html?sku=001-%D0%90%D0%A0%D0%9C" class="product-card product-card--interactive reveal-on-scroll reveal-from-left">
+            <div class="product-card__img-wrap">
+              <span class="badge badge--success">В наличии</span>
+              <img src="img/Connecting rod.png" alt="Узел шатунно-поршневой сборе" class="product-card__img">
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Узел шатунно-поршневой сборе</h3>
+              <div class="product-card__meta">
+                <span class="product-card__price">Артикул: 001-АРМ</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Карточка 2 -->
+          <a href="product.html?sku=065-%D0%90%D0%A0%D0%9C" class="product-card product-card--interactive reveal-on-scroll reveal-from-left">
+            <div class="product-card__img-wrap">
+              <span class="badge badge--success">В наличии</span>
+              <img src="img/gear transmission.png" alt="Коническая зубчатая передача" class="product-card__img">
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Коническая зубчатая передача</h3>
+              <div class="product-card__meta">
+                <span class="product-card__price">Артикул: 065-АРМ</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Карточка 3 -->
+          <a href="product.html?sku=098-%D0%90%D0%A0%D0%9C" class="product-card product-card--interactive reveal-on-scroll reveal-from-left">
+            <div class="product-card__img-wrap">
+              <span class="badge badge--success">В наличии</span>
+              <img src="img/Left-screws.jpg" alt="Саморезы левосторонние" class="product-card__img">
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Саморезы левосторонние</h3>
+              <div class="product-card__meta">
+                <span class="product-card__price">Артикул: 098-АРМ</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Карточка 4 -->
+          <a href="product.html?sku=056-%D0%90%D0%A0%D0%9C" class="product-card product-card--interactive reveal-on-scroll reveal-from-left">
+            <div class="product-card__img-wrap">
+              <span class="badge badge--success">В наличии</span>
+              <img src="img/gear-shaft.png" alt="Шестерня со шлицевым валом" class="product-card__img">
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Шестерня со шлицевым валом</h3>
+              <div class="product-card__meta">
+                <span class="product-card__price">Артикул: 056-АРМ</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="popular__more">
+          <a href="catalog.html" class="popular__more-link">Посмотреть все &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Производственные возможности -->
+    <section id="about" class="capabilities reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-title">Производственные возможности</h2>
+        <p class="capabilities__lead">
+          Мы работаем как со стандартными номенклатурными позициями, так и с изготовлением деталей, узлов и металлоизделий по чертежам и индивидуальным техническим параметрам.
+        </p>
+
+        <h3 class="capabilities__subtitle">Основные направления</h3>
+        <div class="directions__grid">
+          <div class="direction-item reveal-on-scroll">
+            <img src="img/factory.svg" alt="" class="direction-item__icon">
+            <h4 class="direction-item__title">Производство металлоизделий</h4>
+            <p class="direction-item__text">Изготовление продукции для промышленных задач</p>
+          </div>
+
+          <div class="direction-item reveal-on-scroll">
+            <img src="img/tuning.svg" alt="" class="direction-item__icon">
+            <h4 class="direction-item__title">Индивидуальное изготовление</h4>
+            <p class="direction-item__text">Продукция по уникальным чертежам</p>
+          </div>
+
+          <div class="direction-item reveal-on-scroll">
+            <img src="img/document.svg" alt="" class="direction-item__icon">
+            <h4 class="direction-item__title">Работа с чертежами</h4>
+            <p class="direction-item__text">Работа с технической документацией</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как проходит работа над заказом -->
+    <section class="workflow reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-title">Как проходит работа над заказом</h2>
+
+        <ol class="workflow__list">
+          <li class="workflow__item reveal-on-scroll">
+            <span class="workflow__num">1</span>
+            <div class="workflow__content">
+              <h3 class="workflow__title">Получаем чертёж или техническое задание</h3>
+              <p class="workflow__text">
+                Вы отправляете нам чертёж, эскиз или текстовое описание с основными требованиями к изделию. Если есть дополнительные требования по материалу, размерам или количеству, их также можно указать в заявке.
+              </p>
+              <span class="workflow__note">Результат: фиксируем исходные данные для расчёта и согласования.</span>
+            </div>
+          </li>
+
+          <li class="workflow__item reveal-on-scroll">
+            <span class="workflow__num">2</span>
+            <div class="workflow__content">
+              <h3 class="workflow__title">Проверяем технологичность и рассчитываем изготовление</h3>
+              <p class="workflow__text">
+                Наши специалисты изучают предоставленную документацию, оценивают конструкцию изделия, требования к производству и возможность его изготовления. На основании полученных данных рассчитывается стоимость и ориентировочные сроки выполнения заказа.
+              </p>
+              <span class="workflow__note">Результат: предварительный расчёт стоимости и сроков.</span>
+            </div>
+          </li>
+
+          <li class="workflow__item reveal-on-scroll">
+            <span class="workflow__num">3</span>
+            <div class="workflow__content">
+              <h3 class="workflow__title">Согласовываем условия заказа</h3>
+              <p class="workflow__text">
+                Обсуждаем с вами все детали: характеристики изделия, количество, стоимость, сроки изготовления и дополнительные требования. При необходимости уточняем техническую документацию.
+              </p>
+              <span class="workflow__note">Результат: согласованные параметры и готовность к запуску в работу.</span>
+            </div>
+          </li>
+
+          <li class="workflow__item reveal-on-scroll">
+            <span class="workflow__num">4</span>
+            <div class="workflow__content">
+              <h3 class="workflow__title">Запускаем заказ в производство</h3>
+              <p class="workflow__text">
+                После согласования всех условий заказ передаётся в работу. Начинается процесс изготовления продукции в соответствии с утверждёнными чертежами и техническими требованиями.
+              </p>
+              <span class="workflow__note">Результат: изделие находится в процессе изготовления.</span>
+            </div>
+          </li>
+
+          <li class="workflow__item reveal-on-scroll">
+            <span class="workflow__num">5</span>
+            <div class="workflow__content">
+              <h3 class="workflow__title">Завершаем заказ и передаём продукцию</h3>
+              <p class="workflow__text">
+                После завершения изготовления и проверки продукция подготавливается к передаче заказчику. Вы можете следить за изменением статуса заказа в личном кабинете на сайте.
+              </p>
+              <span class="workflow__note">Результат: заказ выполнен и передаётся клиенту.</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- От чего зависит стоимость изготовления -->
+    <section class="pricing-info reveal-on-scroll">
+      <div class="container">
+        <div class="pricing-info__box">
+          <h2 class="section-title">От чего зависит стоимость изготовления</h2>
+          <p class="pricing-info__text">
+            Цена зависит от конструкции изделия, материала, объёма партии, сложности обработки и сроков. Для точного расчёта достаточно прислать чертёж или описание задачи.
+          </p>
+          <p class="pricing-info__text">
+            Прямой расчёт избавляет от лишних шагов и даёт понятное представление о стоимости, сроках и составе работ. Каждый заказ проходит единый путь: проверка параметров, согласование и передача в производство.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Часто задаваемые вопросы -->
+    <section id="faq" class="faq reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как оформить заказ на изделие?</span>
+              <span class="faq__arrow"></span>
+            </summary>
+            <div class="faq__answer">
+              Выберите нужную позицию в каталоге или отправьте индивидуальный чертёж с параметрами через форму заявки.
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как проходит оплата?</span>
+              <span class="faq__arrow"></span>
+            </summary>
+            <div class="faq__answer">
+              Оплата производится по безналичному расчёту на основании выставленного счёта после согласования всех параметров заказа.
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Можно заказать изделие по своему чертежу?</span>
+              <span class="faq__arrow"></span>
+            </summary>
+            <div class="faq__answer">
+              Да, мы принимаем чертежи в форматах PDF, DWG, DXF, STEP, а также эскизы с указанием ключевых размеров и требований к материалу.
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как узнать стоимость изготовления?</span>
+              <span class="faq__arrow"></span>
+            </summary>
+            <div class="faq__answer">
+              Отправьте техническое задание или чертёж через форму обратной связи — инженеры оценят технологичность и подготовят точный расчёт.
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__question">
+              <span>Как узнать статус заказа?</span>
+              <span class="faq__arrow"></span>
+            </summary>
+            <div class="faq__answer">
+              Актуальный статус изготовления и история всех обращений отображаются в вашем личном кабинете после авторизации.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Остались вопросы? -->
+    <section id="order-form" class="contact-section reveal-on-scroll">
+      <div class="container">
+        <h2 class="section-title">Остались вопросы?</h2>
+
+        <form class="contact-form" id="main-question-form" action="#" method="post" novalidate>
+          <div class="contact-form__row">
+            <div class="form-group" id="fg-name">
+              <label for="user-name" class="form-label">Ваше имя <span class="req-mark">*</span></label>
+              <input type="text" id="user-name" name="name" class="form-input" placeholder="Как к вам обращаться?" required>
+              <span class="field-error" id="err-user-name" hidden></span>
+            </div>
+
+            <div class="form-group" id="fg-contact">
+              <label for="user-contact" class="form-label">Телефон или почта <span class="req-mark">*</span></label>
+              <input type="text" id="user-contact" name="contact" class="form-input" placeholder="Как с вами связаться?" required>
+              <span class="field-error" id="err-user-contact" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group" id="fg-message">
+            <label for="user-message" class="form-label">Введите ваш вопрос <span class="req-mark">*</span></label>
+            <textarea id="user-message" name="message" class="form-textarea" rows="5" placeholder="Какой у вас вопрос?" required></textarea>
+            <span class="field-error" id="err-user-message" hidden></span>
+          </div>
+
+          <div class="contact-form__actions">
+            <button type="submit" class="btn btn--primary">Отправить</button>
+          </div>
+
+          <div class="form-status" id="main-question-status" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+   // 0. Бургер-меню в шапке (работает на всех страницах, где есть #burger-btn и #main-nav)
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+      // 1. Появление блоков при прокрутке
+      const revealEls = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            });
+          },
+          {
+            threshold: 0.05,
+            rootMargin: '0px 0px 20px 0px'
+          }
+        );
+
+        revealEls.forEach((el, idx) => {
+          const isFast = el.classList.contains('reveal-fast');
+          const delay = isFast ? Math.min(idx * 30, 90) : Math.min((idx % 4) * 55, 165);
+          el.style.setProperty('--reveal-delay', `${delay}ms`);
+          observer.observe(el);
+        });
+      }
+
+      // 2. Тонкий индикатор прокрутки страницы
+      const progressEl = document.getElementById('scroll-progress');
+      if (progressEl) {
+        const updateProgress = () => {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          progressEl.style.width = `${pct}%`;
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress, { passive: true });
+        updateProgress();
+      }
+
+      // 3. Валидация формы «Остались вопросы?»
+      const form = document.getElementById('main-question-form');
+      if (!form) return;
+
+      const nameInput = document.getElementById('user-name');
+      const contactInput = document.getElementById('user-contact');
+      const messageInput = document.getElementById('user-message');
+
+      const groupName = document.getElementById('fg-name');
+      const groupContact = document.getElementById('fg-contact');
+      const groupMessage = document.getElementById('fg-message');
+
+      const errName = document.getElementById('err-user-name');
+      const errContact = document.getElementById('err-user-contact');
+      const errMessage = document.getElementById('err-user-message');
+      const statusEl = document.getElementById('main-question-status');
+
+      function setError(groupEl, inputEl, errEl, msg) {
+        if (!groupEl || !inputEl || !errEl) return;
+        if (msg) {
+          groupEl.classList.add('is-error');
+          inputEl.classList.add('is-error');
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        } else {
+          groupEl.classList.remove('is-error');
+          inputEl.classList.remove('is-error');
+          errEl.textContent = '';
+          errEl.hidden = true;
+        }
+      }
+
+      function isValidName(val) {
+        const cleaned = val.trim();
+        return cleaned.length >= 2 && /^[A-Za-zА-Яа-яЁё\s-]+$/.test(cleaned);
+      }
+
+      function isValidContact(val) {
+        const trimmed = val.trim();
+        if (!trimmed) return false;
+        if (trimmed.includes('@')) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+        }
+        const digits = trimmed.replace(/\D/g, '');
+        return /^[+\d\s()-]{7,20}$/.test(trimmed) && digits.length >= 7 && digits.length <= 15;
+      }
+
+      function isValidQuestion(val) {
+        const trimmed = val.trim();
+        return trimmed.length >= 10 && /[A-Za-zА-Яа-яЁё]/.test(trimmed);
+      }
+
+      nameInput.addEventListener('input', () => setError(groupName, nameInput, errName, ''));
+      contactInput.addEventListener('input', () => setError(groupContact, contactInput, errContact, ''));
+      messageInput.addEventListener('input', () => setError(groupMessage, messageInput, errMessage, ''));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (statusEl) {
+          statusEl.hidden = true;
+          statusEl.textContent = '';
+        }
+
+        let firstInvalid = null;
+        let ok = true;
+
+        const nameVal = nameInput.value.trim();
+        if (!nameVal) {
+          setError(groupName, nameInput, errName, 'Укажите ваше имя.');
+          if (!firstInvalid) firstInvalid = nameInput;
+          ok = false;
+        } else if (!isValidName(nameVal)) {
+          setError(groupName, nameInput, errName, 'Введите корректное имя (не менее 2 букв, без цифр).');
+          if (!firstInvalid) firstInvalid = nameInput;
+          ok = false;
+        } else {
+          setError(groupName, nameInput, errName, '');
+        }
+
+        const contactVal = contactInput.value.trim();
+        if (!contactVal) {
+          setError(groupContact, contactInput, errContact, 'Укажите телефон или электронную почту.');
+          if (!firstInvalid) firstInvalid = contactInput;
+          ok = false;
+        } else if (!isValidContact(contactVal)) {
+          setError(groupContact, contactInput, errContact, 'Введите корректный телефон или адрес электронной почты.');
+          if (!firstInvalid) firstInvalid = contactInput;
+          ok = false;
+        } else {
+          setError(groupContact, contactInput, errContact, '');
+        }
+
+        const msgVal = messageInput.value.trim();
+        if (!msgVal) {
+          setError(groupMessage, messageInput, errMessage, 'Напишите ваш вопрос.');
+          if (!firstInvalid) firstInvalid = messageInput;
+          ok = false;
+        } else if (!isValidQuestion(msgVal)) {
+          setError(groupMessage, messageInput, errMessage, 'Опишите вопрос подробнее (не менее 10 символов).');
+          if (!firstInvalid) firstInvalid = messageInput;
+          ok = false;
+        } else {
+          setError(groupMessage, messageInput, errMessage, '');
+        }
+
+        if (!ok) {
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        if (statusEl) {
+          statusEl.className = 'form-status is-success';
+          statusEl.textContent = 'Вопрос отправлен. Мы свяжемся с вами в ближайшее время.';
+          statusEl.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

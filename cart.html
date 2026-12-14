@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расчёт заказа — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+      <!-- Шапка сайта -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="main.html" class="logo">
+      <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+      <span class="logo__text">Сталира</span>
+    </a>
+
+    <nav class="nav" id="main-nav">
+      <a href="catalog.html" class="nav__link">Каталог</a>
+      <a href="about.html" class="nav__link">О предприятии</a>
+      <a href="contacts.html" class="nav__link">Контакты</a>
+      <a href="help.html" class="nav__link">Помощь</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+        <img src="img/search.svg" alt="" class="header__action-icon">
+      </a>
+
+      <a href="account.html" class="header__action header__action--profile" aria-label="Профиль">
+        <svg class="header__action-icon" viewBox="0 0 314 314" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M157 170.083C193.128 170.083 222.416 140.795 222.416 104.667C222.416 68.538 193.128 39.25 157 39.25C120.871 39.25 91.583 68.538 91.583 104.667C91.583 140.795 120.871 170.083 157 170.083ZM157 170.083C184.759 170.083 211.381 181.111 231.01 200.739C250.639 220.368 261.666 246.991 261.666 274.75M157 170.083C129.24 170.083 102.618 181.111 82.9892 200.739C63.3604 220.368 52.333 246.991 52.333 274.75" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="cart.html" class="header__action header__action--cart" aria-label="Корзина">
+        <svg class="header__action-icon" viewBox="0 0 53 53" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4.52734 4.52707L6.9543 4.46524C7.47863 4.45202 7.99055 4.62586 8.39841 4.95562C8.80627 5.28539 9.08344 5.74956 9.1803 6.26503L15.1207 37.948C15.2155 38.4544 15.4844 38.9118 15.8808 39.2408C16.2773 39.5699 16.7763 39.75 17.2915 39.75H39.7503M39.7503 39.75C37.311 39.75 35.3336 41.7274 35.3336 44.1667C35.3336 46.6059 37.311 48.5833 39.7503 48.5833C42.1895 48.5833 44.1669 46.6059 44.1669 44.1667C44.1669 41.7274 42.1895 39.75 39.7503 39.75ZM10.0769 11.0417H46.3708C46.6995 11.041 47.0241 11.1137 47.321 11.2544C47.618 11.3951 47.8798 11.6003 48.0873 11.8551C48.2949 12.1098 48.443 12.4077 48.5208 12.7269C48.5987 13.0462 48.6043 13.3788 48.5372 13.7005L46.2715 27.4496C46.0522 28.4466 45.4943 29.3368 44.6927 29.9689C43.8911 30.601 42.8953 30.9359 41.8747 30.9167H13.8023M22.0836 44.1667C22.0836 46.6059 20.1062 48.5833 17.6669 48.5833C15.2277 48.5833 13.2503 46.6059 13.2503 44.1667C13.2503 41.7274 15.2277 39.75 17.6669 39.75C20.1062 39.75 22.0836 41.7274 22.0836 44.1667Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </a>
+      <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+    </div>
+  </div>
+</header>
+  <main class="cart-page">
+    <div class="container">
+      <h1 class="section-title cart-page__title">Состав заказа и расчёт</h1>
+
+      <div class="cart-layout">
+        <!-- Список позиций -->
+        <div class="cart-items" id="cart-items"></div>
+
+        <!-- Итоговый калькулятор -->
+        <aside class="calc-summary">
+          <h2 class="calc-summary__title">Предварительный расчёт</h2>
+
+          <div class="calc-summary__rows">
+            <div class="calc-summary__row">
+              <span>Позиций в заказе</span>
+              <strong id="calc-positions">0</strong>
+            </div>
+            <div class="calc-summary__row">
+              <span>Общий объём</span>
+              <strong id="calc-total-qty">0 шт.</strong>
+            </div>
+            <div class="calc-summary__row" id="calc-catalog-row" hidden>
+              <span>Сумма за товары из каталога</span>
+              <strong id="calc-catalog-total">0 ₽</strong>
+            </div>
+          </div>
+
+          <div class="calc-summary__total">
+            <span id="calc-total-label">К оплате</span>
+            <strong id="calc-grand-total">0 ₽</strong>
+          </div>
+
+          <p class="calc-summary__note" id="calc-note" hidden>
+            Оплата производится по счёту после согласования с менеджером
+          </p>
+
+          <button type="button" class="btn btn--primary calc-summary__btn" id="checkout-action-btn">
+            Оплатить
+          </button>
+
+          <div class="checkout-feedback" id="checkout-feedback" role="status" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно оформления и оплаты заказа -->
+  <div class="payment-modal" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" hidden>
+    <div class="payment-modal__backdrop" id="payment-modal-backdrop"></div>
+    <div class="payment-modal__dialog">
+      <div class="payment-modal__header">
+        <h2 class="payment-modal__title" id="payment-modal-title">Оформление заказа</h2>
+        <button type="button" class="payment-modal__close" id="payment-modal-close" aria-label="Закрыть окно">&times;</button>
+      </div>
+
+      <form class="payment-modal__form" id="payment-form">
+        <div class="form-group">
+          <label for="fulfillment-type" class="product-box-label">Способ получения</label>
+          <select id="fulfillment-type" name="fulfillmentType" class="product-box-control">
+            <option value="delivery" selected>Доставка по адресу</option>
+            <option value="pickup">Самовывоз с производственной площадки</option>
+          </select>
+        </div>
+
+        <fieldset class="form-group fulfillment-block" id="delivery-fieldset">
+          <label for="delivery-address-input" class="product-box-label">Адрес доставки</label>
+          <input
+            type="text"
+            id="delivery-address-input"
+            name="deliveryAddress"
+            class="product-box-control"
+            placeholder="Город, улица, дом, корпус / склад"
+          >
+        </fieldset>
+
+        <fieldset class="form-group fulfillment-block is-disabled" id="pickup-fieldset" disabled>
+          <label for="pickup-site-select" class="product-box-label">Площадка самовывоза (склад)</label>
+          <select id="pickup-site-select" name="pickupSite" class="product-box-control">
+            <option value="ekb">г. Екатеринбург, ул. Промышленная, д. 18</option>
+            <option value="chel">г. Челябинск, Свердловский тракт, д. 24</option>
+            <option value="nn">г. Нижний Новгород, ул. Заводская, д. 7</option>
+          </select>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="payment-method" class="product-box-label">Способ оплаты</label>
+          <select id="payment-method" name="paymentMethod" class="product-box-control">
+            <option value="account" selected>Счёт на оплату (для юрлиц и ИП)</option>
+            <option value="card">Банковская карта</option>
+            <option value="sbp">СБП</option>
+          </select>
+        </div>
+
+        <!-- Реквизиты: Счёт на оплату -->
+        <div class="payment-requisites" id="req-account">
+          <div class="form-group">
+            <label for="req-company" class="product-box-label">Организация / ИП</label>
+            <input type="text" id="req-company" name="company" class="product-box-control" placeholder="ООО «Проммаш»" required>
+          </div>
+          <div class="payment-requisites__row">
+            <div class="form-group">
+              <label for="req-inn" class="product-box-label">ИНН</label>
+              <input type="text" id="req-inn" name="inn" class="product-box-control" placeholder="10 или 12 цифр" required>
+            </div>
+            <div class="form-group">
+              <label for="req-bik" class="product-box-label">БИК банка</label>
+              <input type="text" id="req-bik" name="bik" class="product-box-control" placeholder="9 цифр" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="req-rs" class="product-box-label">Расчётный счёт</label>
+            <input type="text" id="req-rs" name="rs" class="product-box-control" placeholder="20 цифр" required>
+          </div>
+        </div>
+
+        <!-- Реквизиты: Банковская карта -->
+        <div class="payment-requisites" id="req-card" hidden>
+          <div class="form-group">
+            <label for="req-card-number" class="product-box-label">Номер карты</label>
+            <input type="text" id="req-card-number" name="cardNumber" class="product-box-control" placeholder="0000 0000 0000 0000">
+          </div>
+          <div class="payment-requisites__row">
+            <div class="form-group">
+              <label for="req-card-exp" class="product-box-label">Срок (ММ/ГГ)</label>
+              <input type="text" id="req-card-exp" name="cardExp" class="product-box-control" placeholder="ММ/ГГ">
+            </div>
+            <div class="form-group">
+              <label for="req-card-cvc" class="product-box-label">CVC / CVV</label>
+              <input type="password" id="req-card-cvc" name="cardCvc" class="product-box-control" placeholder="123" maxlength="4">
+            </div>
+          </div>
+        </div>
+
+        <!-- Реквизиты: СБП -->
+        <div class="payment-requisites" id="req-sbp" hidden>
+          <div class="form-group">
+            <label for="req-sbp-phone" class="product-box-label">Телефон, привязанный к СБП</label>
+            <input type="tel" id="req-sbp-phone" name="sbpPhone" class="product-box-control" placeholder="+7 (___) ___-__-__">
+          </div>
+        </div>
+
+        <div class="payment-modal__summary">
+          <span>К оплате:</span>
+          <strong id="modal-pay-total">0 ₽</strong>
+        </div>
+
+        <button type="submit" class="btn btn--primary payment-modal__submit">Оплатить</button>
+      </form>
+    </div>
+  </div>
+
+ <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+          <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+              Политика конфиденциальности
+            </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script>
+    (function () {
+// 0. Бургер-меню в шапке (работает на всех страницах, где есть #burger-btn и #main-nav)
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+      const DEFAULT_ITEMS = [
+        {
+          sku: '065-АРМ',
+          name: 'Угловая зубчатая передача',
+          img: 'img/gear transmission.png',
+          basePrice: 4800,
+          sizeValue: 'm2.5-65',
+          sizeLabel: 'm = 2,5 мм / Ø 65 мм (стандарт)',
+          grade: '40x',
+          qty: 15,
+          isCustom: false
+        },
+        {
+          sku: '098-АРМ',
+          name: 'Левосторонние саморезы',
+          img: 'img/Left-screws.jpg',
+          basePrice: 18,
+          sizeValue: '4.8x25',
+          sizeLabel: '4,8 × 25 мм (стандарт)',
+          grade: '12x18n10t',
+          qty: 80,
+          isCustom: false
+        }
+      ];
+
+      const GRADE_MULTS = {
+        st3: 1.0,
+        '45': 1.12,
+        '40x': 1.25,
+        '09g2s': 1.18,
+        '12x18n10t': 1.65
+      };
+
+      function getVolumeMultiplier(qty) {
+        if (qty >= 200) return 0.76;
+        if (qty >= 50) return 0.84;
+        if (qty >= 10) return 0.92;
+        return 1.0;
+      }
+
+      function formatRub(num) {
+        return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function findProductBySku(sku) {
+        if (typeof PRODUCTS_DATA === 'undefined' || !Array.isArray(PRODUCTS_DATA)) return null;
+        return PRODUCTS_DATA.find((p) => p.sku === sku) || null;
+      }
+
+      function normalizeAndDeduplicate(rawList) {
+        const merged = [];
+
+        rawList.forEach((entry) => {
+          const catalogMatch = findProductBySku(entry.sku);
+          const isCustom = Boolean(entry.isCustom || entry.customSpec);
+          const sku = entry.sku || (catalogMatch ? catalogMatch.sku : 'ИНД-ТЗ');
+          const name = entry.name || (catalogMatch ? catalogMatch.name : 'Изделие по чертежу / параметрам');
+          const img = entry.img || (catalogMatch ? catalogMatch.img : 'img/gear transmission.png');
+          const basePrice = Number(
+            entry.basePrice || (catalogMatch ? catalogMatch.basePrice : entry.unitPrice) || 0
+          );
+          const sizeValue = entry.sizeValue || 'standard';
+          const sizeLabel = entry.sizeLabel || '';
+          const grade = entry.grade || '40x';
+          const qty = Math.max(1, parseInt(entry.qty, 10) || 1);
+          const customNote = entry.customSpec || (!isCustom ? sizeLabel : '');
+
+          const existing = merged.find(
+            (m) =>
+              m.sku === sku &&
+              m.sizeValue === sizeValue &&
+              m.grade === grade &&
+              Boolean(m.isCustom) === isCustom &&
+              (m.customNote || '') === (customNote || '')
+          );
+
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            merged.push({
+              sku,
+              name,
+              img,
+              basePrice,
+              sizeValue,
+              sizeLabel,
+              grade,
+              qty,
+              isCustom,
+              customNote
+            });
+          }
+        });
+
+        return merged;
+      }
+
+      function loadCartItems() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('stalira_cart') || 'null');
+          if (Array.isArray(saved) && saved.length > 0) {
+            return normalizeAndDeduplicate(saved);
+          }
+        } catch (err) {
+          // игнорируем повреждённый JSON
+        }
+        return normalizeAndDeduplicate(DEFAULT_ITEMS);
+      }
+
+      function saveCartItems() {
+        localStorage.setItem('stalira_cart', JSON.stringify(cartItems));
+      }
+
+      function openProductWithCartConfig(item, index) {
+        if (!item) return;
+
+        // Сохраняем актуальные настройки позиции из корзины (включая индекс для обновления при возврате)
+        const configPayload = {
+          cartIndex: index,
+          sku: item.sku,
+          name: item.name,
+          img: item.img,
+          basePrice: item.basePrice,
+          sizeValue: item.sizeValue,
+          sizeLabel: item.sizeLabel,
+          grade: item.grade,
+          qty: item.qty,
+          isCustom: Boolean(item.isCustom),
+          customNote: item.customNote || ''
+        };
+        localStorage.setItem('stalira_active_product_config', JSON.stringify(configPayload));
+
+        const params = new URLSearchParams({
+          sku: item.sku || '',
+          size: item.sizeValue || '',
+          grade: item.grade || '',
+          qty: String(item.qty || 1),
+          fromCart: '1'
+        });
+
+        if (item.customNote) {
+          params.set('customNote', item.customNote);
+        }
+
+        const targetPage = item.isCustom ? 'modification-order.html' : 'product.html';
+        window.location.href = `${targetPage}?${params.toString()}`;
+      }
+
+      let cartItems = loadCartItems();
+      let currentCatalogTotal = 0;
+
+      const itemsContainer = document.getElementById('cart-items');
+      const noteEl = document.getElementById('calc-note');
+      const actionBtn = document.getElementById('checkout-action-btn');
+      const feedbackEl = document.getElementById('checkout-feedback');
+      const catalogRowEl = document.getElementById('calc-catalog-row');
+      const catalogTotalEl = document.getElementById('calc-catalog-total');
+      const totalLabelEl = document.getElementById('calc-total-label');
+      const grandTotalEl = document.getElementById('calc-grand-total');
+
+      const modalEl = document.getElementById('payment-modal');
+      const modalBackdrop = document.getElementById('payment-modal-backdrop');
+      const modalCloseBtn = document.getElementById('payment-modal-close');
+      const fulfillmentSelect = document.getElementById('fulfillment-type');
+      const deliveryAddressInput = document.getElementById('delivery-address-input');
+      const paymentMethodSelect = document.getElementById('payment-method');
+      const modalTotalEl = document.getElementById('modal-pay-total');
+      const paymentForm = document.getElementById('payment-form');
+
+      const deliveryFieldset = document.getElementById('delivery-fieldset');
+      const pickupFieldset = document.getElementById('pickup-fieldset');
+      const reqAccount = document.getElementById('req-account');
+      const reqCard = document.getElementById('req-card');
+      const reqSbp = document.getElementById('req-sbp');
+
+      function renderItemsList() {
+        if (cartItems.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="cart-empty">
+              <p>В заказе пока нет позиций.</p>
+              <a href="catalog.html" class="btn btn--outline">Перейти в каталог</a>
+            </div>
+          `;
+          return;
+        }
+
+        itemsContainer.innerHTML = cartItems
+          .map((item, idx) => {
+            if (item.isCustom) {
+              return `
+                <article class="cart-item cart-item--custom is-clickable" data-index="${idx}">
+                  <button type="button" class="cart-item__remove" data-remove-index="${idx}" aria-label="Удалить позицию">&times;</button>
+                  <div class="cart-item__media">
+                    <img src="${encodeURI(item.img)}" alt="${item.name}">
+                  </div>
+                  <div class="cart-item__body">
+                    <span class="cart-item__sku">Артикул: ${item.sku} · Индивидуальный заказ</span>
+                    <h2 class="cart-item__title">${item.name}</h2>
+                    ${item.customNote ? `<p class="cart-item__spec">${item.customNote}</p>` : ''}
+                    <div class="cart-item__controls">
+                      <label class="cart-control">
+                        <span>Количество, шт.</span>
+                        <input type="number" class="form-input cart-item__qty" min="1" value="${item.qty}">
+                      </label>
+                    </div>
+                  </div>
+                  <div class="cart-item__price-col">
+                    <span class="cart-item__sum"><strong class="cart-item__sum-val">Рассчитывает менеджер</strong></span>
+                  </div>
+                </article>
+              `;
+            }
+
+            return `
+              <article class="cart-item is-clickable" data-index="${idx}" data-base-price="${item.basePrice}">
+                <button type="button" class="cart-item__remove" data-remove-index="${idx}" aria-label="Удалить позицию">&times;</button>
+                <div class="cart-item__media">
+                  <img src="${encodeURI(item.img)}" alt="${item.name}">
+                </div>
+                <div class="cart-item__body">
+                  <span class="cart-item__sku">Артикул: ${item.sku}</span>
+                  <h2 class="cart-item__title">${item.name}</h2>
+                  ${item.sizeLabel ? `<p class="cart-item__spec">Типоразмер: ${item.sizeLabel}</p>` : ''}
+
+                  <div class="cart-item__controls">
+                    <label class="cart-control">
+                      <span>Марка стали</span>
+                      <select class="form-select cart-item__grade">
+                        <option value="st3" ${item.grade === 'st3' ? 'selected' : ''}>Ст3сп / Ст3пс</option>
+                        <option value="45" ${item.grade === '45' ? 'selected' : ''}>Сталь 45</option>
+                        <option value="40x" ${item.grade === '40x' ? 'selected' : ''}>40Х</option>
+                        <option value="09g2s" ${item.grade === '09g2s' ? 'selected' : ''}>09Г2С</option>
+                        <option value="12x18n10t" ${item.grade === '12x18n10t' ? 'selected' : ''}>12Х18Н10Т</option>
+                      </select>
+                    </label>
+
+                    <label class="cart-control">
+                      <span>Количество, шт.</span>
+                      <input type="number" class="form-input cart-item__qty" min="1" value="${item.qty}">
+                    </label>
+                  </div>
+                </div>
+                <div class="cart-item__price-col">
+                  <span class="cart-item__unit">За шт.: <strong class="cart-item__unit-val">—</strong></span>
+                  <span class="cart-item__sum"><strong class="cart-item__sum-val">—</strong></span>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Открытие карточки товара при клике на саму карточку (кроме контролов и кнопки удаления)
+        itemsContainer.querySelectorAll('.cart-item').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (
+              e.target.closest('.cart-item__remove') ||
+              e.target.closest('.cart-item__controls') ||
+              e.target.closest('input, select, label, button, a')
+            ) {
+              return;
+            }
+            const idx = Number(card.dataset.index);
+            const item = cartItems[idx];
+            if (item) {
+              openProductWithCartConfig(item, idx);
+            }
+          });
+        });
+
+        itemsContainer.querySelectorAll('.cart-item__grade, .cart-item__qty').forEach((el) => {
+          el.addEventListener('input', () => {
+            recalculateCart();
+            saveCartItems();
+          });
+          el.addEventListener('change', () => {
+            recalculateCart();
+            saveCartItems();
+          });
+        });
+
+        itemsContainer.querySelectorAll('.cart-item__remove').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.dataset.removeIndex);
+            cartItems.splice(idx, 1);
+            saveCartItems();
+            renderItemsList();
+            recalculateCart();
+          });
+        });
+      }
+
+      function recalculateCart() {
+        const cards = itemsContainer.querySelectorAll('.cart-item');
+        let catalogSum = 0;
+        let totalQty = 0;
+        let hasCustom = false;
+
+        cards.forEach((card) => {
+          const idx = Number(card.dataset.index);
+          const item = cartItems[idx];
+          if (!item) return;
+
+          const qtyInput = card.querySelector('.cart-item__qty');
+          const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          qtyInput.value = qty;
+          item.qty = qty;
+          totalQty += qty;
+
+          if (item.isCustom) {
+            hasCustom = true;
+            return;
+          }
+
+          const gradeSelect = card.querySelector('.cart-item__grade');
+          const gradeKey = gradeSelect ? gradeSelect.value : item.grade;
+          item.grade = gradeKey;
+
+          const basePrice = Number(card.dataset.basePrice) || item.basePrice || 0;
+          const gradeMult = GRADE_MULTS[gradeKey] || 1;
+          const volMult = getVolumeMultiplier(qty);
+          const unitPrice = basePrice * gradeMult * volMult;
+          const rowSum = unitPrice * qty;
+
+          card.querySelector('.cart-item__unit-val').textContent = formatRub(unitPrice);
+          card.querySelector('.cart-item__sum-val').textContent = formatRub(rowSum);
+          catalogSum += rowSum;
+        });
+
+        currentCatalogTotal = catalogSum;
+
+        document.getElementById('calc-positions').textContent = cartItems.length;
+        document.getElementById('calc-total-qty').textContent = (cartItems.length > 0 ? totalQty : 0) + ' шт.';
+        catalogTotalEl.textContent = formatRub(catalogSum);
+        grandTotalEl.textContent = formatRub(catalogSum);
+
+        catalogRowEl.hidden = !(hasCustom && catalogSum > 0);
+        noteEl.hidden = !hasCustom;
+        actionBtn.disabled = cartItems.length === 0;
+
+        if (hasCustom) {
+          totalLabelEl.textContent = catalogSum > 0 ? 'Сумма за товары из каталога' : 'Сумма к оплате';
+          actionBtn.textContent = 'Отправить заявку на согласование';
+          actionBtn.dataset.mode = 'approval';
+        } else {
+          totalLabelEl.textContent = 'К оплате';
+          actionBtn.textContent = 'Оплатить';
+          actionBtn.dataset.mode = 'pay';
+        }
+      }
+
+      function syncFulfillmentFields() {
+        const isPickup = fulfillmentSelect.value === 'pickup';
+
+        pickupFieldset.disabled = !isPickup;
+        pickupFieldset.classList.toggle('is-disabled', !isPickup);
+
+        deliveryFieldset.disabled = isPickup;
+        deliveryFieldset.classList.toggle('is-disabled', isPickup);
+        deliveryAddressInput.required = !isPickup;
+      }
+
+      function syncPaymentRequisites() {
+        const method = paymentMethodSelect.value;
+
+        const map = [
+          { el: reqAccount, active: method === 'account' },
+          { el: reqCard, active: method === 'card' },
+          { el: reqSbp, active: method === 'sbp' }
+        ];
+
+        map.forEach(({ el, active }) => {
+          if (!el) return;
+          el.hidden = !active;
+          el.querySelectorAll('input, select').forEach((field) => {
+            field.disabled = !active;
+            field.required = active;
+          });
+        });
+      }
+
+      function openPaymentModal() {
+        modalTotalEl.textContent = formatRub(currentCatalogTotal);
+        syncFulfillmentFields();
+        syncPaymentRequisites();
+        modalEl.hidden = false;
+      }
+
+      function closePaymentModal() {
+        modalEl.hidden = true;
+      }
+
+      fulfillmentSelect.addEventListener('change', syncFulfillmentFields);
+      paymentMethodSelect.addEventListener('change', syncPaymentRequisites);
+      modalBackdrop.addEventListener('click', closePaymentModal);
+      modalCloseBtn.addEventListener('click', closePaymentModal);
+
+      actionBtn.addEventListener('click', () => {
+        if (cartItems.length === 0) return;
+        feedbackEl.hidden = true;
+        if (actionBtn.dataset.mode === 'approval') {
+          feedbackEl.textContent =
+            'Заявка на согласование отправлена. Менеджер в скором времени свяжется с вами для расчёта стоимости и согласования деталей.';
+          feedbackEl.hidden = false;
+        } else {
+          openPaymentModal();
+        }
+      });
+
+      paymentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closePaymentModal();
+        feedbackEl.textContent =
+          'Заказ оформлен и передан в обработку. Реквизиты и детали отгрузки направлены.';
+        feedbackEl.hidden = false;
+      });
+
+      renderItemsList();
+      recalculateCart();
+    })();
+  </script>
+</body>
+</html>

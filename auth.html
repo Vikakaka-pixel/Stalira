@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход и регистрация — Сталира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+   <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="main.html" class="logo">
+        <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+        <span class="logo__text">Сталира</span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="catalog.html" class="nav__link">Каталог</a>
+        <a href="about.html" class="nav__link">О предприятии</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="help.html" class="nav__link">Помощь</a>
+      </nav>
+
+      <!-- Вариант 2: шапка с поиском и входом -->
+      <div class="header__actions">
+        <a href="catalog.html#search-input" class="header__action" aria-label="Поиск">
+          <img src="img/search.svg" alt="" class="header__action-icon">
+        </a>
+        <a href="auth.html" class="header__action header__action--user">
+          <span>Вход</span>
+        </a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+  <span class="burger-btn__line"></span>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container auth-page__container">
+
+      <div class="auth-card">
+        <!-- Переключатель Вход / Регистрация -->
+        <div class="auth-tabs" role="tablist" aria-label="Авторизация и регистрация">
+          <button
+            type="button"
+            class="auth-tab is-active"
+            role="tab"
+            id="tab-login"
+            aria-selected="true"
+            aria-controls="panel-login"
+          >
+            Вход
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            role="tab"
+            id="tab-register"
+            aria-selected="false"
+            aria-controls="panel-register"
+          >
+            Регистрация
+          </button>
+        </div>
+
+        <!-- Форма входа -->
+        <form class="auth-form is-active" id="panel-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h1 class="auth-form__title">Вход в личный кабинет</h1>
+          <p class="auth-form__subtitle">
+            Доступ к сохранённым расчётам, заявкам и истории заказов предприятия.
+          </p>
+
+          <div class="auth-form__fields">
+            <div class="auth-field" data-field="login-email">
+              <label for="login-email" class="auth-field__label">Электронная почта</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="auth-field__input"
+                placeholder="Введите электронную почту"
+                autocomplete="email"
+              >
+              <span class="auth-field__error" id="err-login-email"></span>
+            </div>
+
+            <div class="auth-field" data-field="login-password">
+              <div class="auth-form__label-row">
+                <label for="login-password" class="auth-field__label">Пароль</label>
+                <a href="help.html#ask" class="auth-form__link">Забыли пароль?</a>
+              </div>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="auth-field__input"
+                placeholder="Введите пароль"
+                autocomplete="current-password"
+              >
+              <span class="auth-field__error" id="err-login-password"></span>
+            </div>
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" name="remember" checked>
+            <span>Запомнить меня на этом устройстве</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary auth-form__submit">Войти</button>
+        </form>
+
+        <!-- Форма регистрации -->
+        <form class="auth-form" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden novalidate>
+          <h2 class="auth-form__title">Регистрация</h2>
+          <p class="auth-form__subtitle">
+            Создайте аккаунт для быстрой отправки заявок на расчёт и сопровождения заказов.
+          </p>
+
+          <div class="auth-form__fields">
+            <div class="auth-field" data-field="reg-name">
+              <label for="reg-name" class="auth-field__label">Ваше имя</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                class="auth-field__input"
+                placeholder="Введите имя"
+                autocomplete="name"
+              >
+              <span class="auth-field__error" id="err-reg-name"></span>
+            </div>
+
+            <div class="auth-field" data-field="reg-company">
+              <label for="reg-company" class="auth-field__label">
+                Название организации <span class="auth-optional">(необязательно)</span>
+              </label>
+              <input
+                type="text"
+                id="reg-company"
+                name="company"
+                class="auth-field__input"
+                placeholder="Введите название"
+                autocomplete="organization"
+              >
+              <span class="auth-field__error" id="err-reg-company"></span>
+            </div>
+
+            <div class="auth-field" data-field="reg-email">
+              <label for="reg-email" class="auth-field__label">Электронная почта</label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                class="auth-field__input"
+                placeholder="Введите электронную почту"
+                autocomplete="email"
+              >
+              <span class="auth-field__error" id="err-reg-email"></span>
+            </div>
+
+            <div class="auth-form__row">
+              <div class="auth-field" data-field="reg-password">
+                <label for="reg-password" class="auth-field__label">Пароль</label>
+                <input
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  class="auth-field__input"
+                  placeholder="Не менее 8 символов"
+                  autocomplete="new-password"
+                >
+                <span class="auth-field__error" id="err-reg-password"></span>
+              </div>
+
+              <div class="auth-field" data-field="reg-password-confirm">
+                <label for="reg-password-confirm" class="auth-field__label">Повторите пароль</label>
+                <input
+                  type="password"
+                  id="reg-password-confirm"
+                  name="password_confirm"
+                  class="auth-field__input"
+                  placeholder="Повторите пароль"
+                  autocomplete="new-password"
+                >
+                <span class="auth-field__error" id="err-reg-password-confirm"></span>
+              </div>
+            </div>
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" name="consent">
+            <span>
+              Я согласен на обработку персональных данных в соответствии с
+              <a href="docs/privacy-policy.pdf" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности</a>
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn--primary auth-form__submit">Создать аккаунт</button>
+        </form>
+
+        <p class="auth-form__message" id="auth-message" role="status" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__col--brand">
+        <div>
+          <a href="main.html" class="logo">
+            <img src="img/logo.svg" alt="Сталира" class="logo__icon">
+            <span class="logo__text">Сталира</span>
+          </a>
+          <p class="footer__desc">Изготовление и продажа металлоизделий для ваших производственных задач</p>
+        </div>
+        <p class="footer__copy">&copy; Сталира 2026. Все права защищены</p>
+      </div>
+
+      <div class="footer__col footer__col--nav">
+        <h4 class="footer__heading">Навигация</h4>
+        <ul class="footer__list">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О производстве</a></li>
+          <li><a href="help.html">Помощь</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Телефон</h4>
+        <p class="footer__text"><a href="tel:+79999999999">+7 (999) 999-99-99</a></p>
+
+        <h4 class="footer__heading footer__heading--mt">Электронная почта</h4>
+        <p class="footer__text"><a href="mailto:stalira.metal@gmail.com">stalira.metal@gmail.com</a></p>
+
+        <a href="docs/Privacy-Policy-Stalira.pdf" target="_blank" rel="noopener noreferrer" class="footer__policy">
+          Политика конфиденциальности
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Адрес</h4>
+        <div class="footer__addresses">
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 1</strong>
+            <p class="footer__text">г. Екатеринбург, ул. Промышленная, д. 18</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 2</strong>
+            <p class="footer__text">г. Челябинск, Свердловский тракт, д. 24</p>
+          </div>
+          <div class="footer__address-item">
+            <strong class="footer__address-title">Производственная площадка № 3</strong>
+            <p class="footer__text">г. Нижний Новгород, ул. Заводская, д. 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+// 0. Бургер-меню в шапке (работает на всех страницах, где есть #burger-btn и #main-nav)
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (burgerBtn && mainNav) {
+      burgerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Закрывать меню при клике по ссылке внутри него
+      mainNav.addEventListener('click', (e) => {
+        if (e.target.closest('.nav__link')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Закрывать меню при клике вне шапки
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header')) {
+          mainNav.classList.remove('is-open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+      const messageEl = document.getElementById('auth-message');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function setFieldError(inputId, errorText) {
+        const input = document.getElementById(inputId);
+        const wrapper = input.closest('.auth-field');
+        const errorEl = document.getElementById('err-' + inputId);
+
+        if (errorText) {
+          wrapper.classList.add('is-error');
+          errorEl.textContent = errorText;
+        } else {
+          wrapper.classList.remove('is-error');
+          errorEl.textContent = '';
+        }
+      }
+
+      function clearFormErrors(form) {
+        form.querySelectorAll('.auth-field').forEach((wrapper) => {
+          wrapper.classList.remove('is-error');
+          const err = wrapper.querySelector('.auth-field__error');
+          if (err) err.textContent = '';
+        });
+        messageEl.textContent = '';
+        messageEl.className = 'auth-form__message';
+      }
+
+      function validateEmailField(inputId) {
+        const value = document.getElementById(inputId).value.trim();
+        if (!value) {
+          setFieldError(inputId, 'Укажите адрес электронной почты');
+          return false;
+        }
+        if (!emailRegex.test(value)) {
+          setFieldError(inputId, 'Введите корректный адрес электронной почты');
+          return false;
+        }
+        setFieldError(inputId, '');
+        return true;
+      }
+
+      function switchMode(mode) {
+        const isLogin = mode === 'login';
+
+        tabLogin.classList.toggle('is-active', isLogin);
+        tabRegister.classList.toggle('is-active', !isLogin);
+        tabLogin.setAttribute('aria-selected', String(isLogin));
+        tabRegister.setAttribute('aria-selected', String(!isLogin));
+
+        panelLogin.classList.toggle('is-active', isLogin);
+        panelRegister.classList.toggle('is-active', !isLogin);
+        panelLogin.hidden = !isLogin;
+        panelRegister.hidden = isLogin;
+
+        clearFormErrors(panelLogin);
+        clearFormErrors(panelRegister);
+      }
+
+      tabLogin.addEventListener('click', () => switchMode('login'));
+      tabRegister.addEventListener('click', () => switchMode('register'));
+
+      document.querySelectorAll('[data-switch-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.switchTab));
+      });
+
+      document.querySelectorAll('.auth-field__input').forEach((input) => {
+        input.addEventListener('input', () => {
+          const wrapper = input.closest('.auth-field');
+          if (wrapper && wrapper.classList.contains('is-error')) {
+            setFieldError(input.id, '');
+          }
+        });
+      });
+
+      ['login-email', 'reg-email'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('blur', () => {
+          if (el.value.trim()) {
+            validateEmailField(id);
+          }
+        });
+      });
+
+      panelLogin.addEventListener('submit', (e) => {
+        e.preventDefault();
+        messageEl.textContent = '';
+        messageEl.className = 'auth-form__message';
+
+        const emailInput = document.getElementById('login-email');
+        const emailOk = validateEmailField('login-email');
+        const passInput = document.getElementById('login-password');
+        let passOk = true;
+
+        if (!passInput.value) {
+          setFieldError('login-password', 'Введите пароль');
+          passOk = false;
+        } else {
+          setFieldError('login-password', '');
+        }
+
+        if (!emailOk || !passOk) return;
+
+        const emailVal = emailInput.value.trim();
+        localStorage.setItem(
+          'stalira_user',
+          JSON.stringify({
+            isAuthorized: true,
+            email: emailVal
+          })
+        );
+
+        messageEl.textContent = 'Вход выполнен для ' + emailVal + '.';
+        messageEl.className = 'auth-form__message is-success';
+        window.location.href = 'account.html';
+      });
+
+      panelRegister.addEventListener('submit', (e) => {
+        e.preventDefault();
+        messageEl.textContent = '';
+        messageEl.className = 'auth-form__message';
+
+        const nameInput = document.getElementById('reg-name');
+        const companyInput = document.getElementById('reg-company');
+        const emailInput = document.getElementById('reg-email');
+        const passInput = document.getElementById('reg-password');
+        const confirmInput = document.getElementById('reg-password-confirm');
+        const consentInput = panelRegister.querySelector('input[name="consent"]');
+
+        let isValid = true;
+
+        if (!nameInput.value.trim()) {
+          setFieldError('reg-name', 'Введите ваше имя');
+          isValid = false;
+        } else {
+          setFieldError('reg-name', '');
+        }
+
+        if (!validateEmailField('reg-email')) {
+          isValid = false;
+        }
+
+        if (!passInput.value) {
+          setFieldError('reg-password', 'Придумайте пароль');
+          isValid = false;
+        } else if (passInput.value.length < 8) {
+          setFieldError('reg-password', 'Пароль должен содержать не менее 8 символов');
+          isValid = false;
+        } else {
+          setFieldError('reg-password', '');
+        }
+
+        if (!confirmInput.value) {
+          setFieldError('reg-password-confirm', 'Повторите пароль');
+          isValid = false;
+        } else if (confirmInput.value !== passInput.value) {
+          setFieldError('reg-password-confirm', 'Пароли не совпадают');
+          isValid = false;
+        } else {
+          setFieldError('reg-password-confirm', '');
+        }
+
+        if (!consentInput.checked) {
+          messageEl.textContent = 'Подтвердите согласие на обработку персональных данных.';
+          messageEl.className = 'auth-form__message is-error';
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        const emailVal = emailInput.value.trim();
+        localStorage.setItem(
+          'stalira_user',
+          JSON.stringify({
+            isAuthorized: true,
+            fullName: nameInput.value.trim(),
+            company: companyInput ? companyInput.value.trim() : '',
+            email: emailVal
+          })
+        );
+
+        messageEl.textContent = 'Аккаунт создан для ' + emailVal + '.';
+        messageEl.className = 'auth-form__message is-success';
+        window.location.href = 'account.html';
+      });
+    })();
+  </script>
+</body>
+</html>
